@@ -1,0 +1,20 @@
+# Remotely-managed tunnel in Docker (tutorial 4, Part B).
+# 1. Copy to docker-compose.yml
+# 2. Put the token in a .env file next to it:   TUNNEL_TOKEN=eyJh...   (.env is gitignored)
+# 3. docker compose up -d
+#
+# Services on the same Docker network are reachable by container name,
+# so in the dashboard route use e.g. http://whoami:80. Do not use localhost.
+
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+
+  # Tiny test service. Route  test.yourdomain.com -> http://whoami:80
+  whoami:
+    image: traefik/whoami
+    restart: unless-stopped

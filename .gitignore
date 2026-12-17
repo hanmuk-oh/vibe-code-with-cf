@@ -1,0 +1,27 @@
+# deps & builds
+node_modules/
+dist/
+.cloudflare/
+.wrangler/
+
+# secrets — never commit
+.dev.vars*
+.env
+.env.*
+!.env.example
+*.pem
+projects/04-tunnel/*.json
+!projects/04-tunnel/*.example.json
+
+projects/04-tunnel/docker-compose.yml
+
+# Claude: ship only the course's slash commands, not personal skills/hooks/settings
+.claude/*
+!.claude/commands/
+
+# local editor / OS noise
+.DS_Store
+*:Zone.Identifier
+
+# tool caches
+.impeccable/

@@ -1,0 +1,49 @@
+{
+  // Run these from the menu: Terminal → Run Task…
+  // Every project in projects/ has "dev" (run locally) and "deploy" (publish) scripts in its package.json.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "▶ Run a project locally (preview)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/projects/${input:project}" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "🚀 Deploy a project to Cloudflare",
+      "type": "shell",
+      "command": "npm run deploy",
+      "options": { "cwd": "${workspaceFolder}/projects/${input:project}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "📦 Install a project's dependencies (npm install)",
+      "type": "shell",
+      "command": "npm install",
+      "options": { "cwd": "${workspaceFolder}/projects/${input:project}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "🔑 Log in to Cloudflare",
+      "type": "shell",
+      "command": "cf auth login; cf auth whoami",
+      "problemMatcher": []
+    },
+    {
+      "label": "🩺 Check my setup",
+      "type": "shell",
+      "command": "node --version; git --version; cf --version; wrangler --version; cloudflared --version; cf auth whoami",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "project",
+      "type": "promptString",
+      "description": "Project folder name inside projects/ (e.g. 01-website, my-site)",
+      "default": "01-website"
+    }
+  ]
+}

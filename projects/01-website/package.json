@@ -1,0 +1,9 @@
+{
+  "name": "vibe-site",
+  "private": true,
+  "description": "Tutorial 1: static site deployed as an assets-only Cloudflare Worker",
+  "scripts": {
+    "dev": "npx --yes serve public",
+    "deploy": "cf deploy ./public"
+  }
+}

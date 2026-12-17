@@ -1,0 +1,20 @@
+{
+  // Use PowerShell 7 for the built-in terminal on Windows (installed in docs/00-setup.md).
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+
+  // Open the course guides as nicely formatted pages, not raw text.
+  "workbench.editorAssociations": {
+    "*.md": "vscode.markdown.preview.editor"
+  },
+
+  // Hide build clutter from the file list.
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/.cloudflare": true,
+    "**/.wrangler": true,
+    "**/*:Zone.Identifier": true
+  },
+
+  "editor.formatOnSave": true,
+  "editor.wordWrap": "on"
+}

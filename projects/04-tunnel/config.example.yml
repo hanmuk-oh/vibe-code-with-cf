@@ -1,0 +1,33 @@
+# Locally-managed Cloudflare Tunnel config (tutorial 4, Part E).
+# Copy to ~/.cloudflared/config.yml (or /etc/cloudflared/config.yml for the system service)
+# and replace the placeholders. Never commit the real credentials JSON.
+
+tunnel: <TUNNEL_UUID>
+credentials-file: /home/<you>/.cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  # Home Assistant
+  - hostname: ha.yourdomain.com
+    service: http://localhost:8123
+
+  # Jellyfin
+  - hostname: media.yourdomain.com
+    service: http://localhost:8096
+
+  # Something with a self-signed HTTPS cert (e.g. Portainer)
+  - hostname: docker.yourdomain.com
+    service: https://localhost:9443
+    originRequest:
+      noTLSVerify: true
+
+  # SSH (connect with: cloudflared access ssh --hostname ssh.yourdomain.com)
+  - hostname: ssh.yourdomain.com
+    service: ssh://localhost:22
+
+  # Required catch-all: anything not matched above gets a 404
+  - service: http_status:404
+
+# Each hostname also needs a DNS record:
+#   cloudflared tunnel route dns <TUNNEL_NAME> ha.yourdomain.com
+# Validate this file before running:
+#   cloudflared tunnel --config ~/.cloudflared/config.yml ingress validate

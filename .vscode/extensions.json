@@ -1,0 +1,7 @@
+{
+  // VS Code shows "Install recommended extensions?" when you open this folder. Click Install.
+  "recommendations": [
+    "anthropic.claude-code",
+    "redhat.vscode-yaml"
+  ]
+}
