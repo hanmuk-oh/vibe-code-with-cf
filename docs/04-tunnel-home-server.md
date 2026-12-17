@@ -10,8 +10,33 @@ Cloudflare Access (Zero Trust), SSH over a tunnel.
 
 `cloudflared` makes **outbound** connections to Cloudflare, so nothing listens on your public IP.
 
-**You need:** a domain on Cloudflare (for parts B–D) and a machine at home that stays on
-(Raspberry Pi, NAS, mini PC, Docker host…).
+**You need:** a machine at home that stays on (Raspberry Pi, NAS, mini PC, Docker host…).
+Part A needs nothing else. Parts B–D need **your own domain**: see below.
+
+### Do I have to buy a domain?
+
+**Not to try it.** Part A works with **no domain and no Cloudflare account**. You get a free
+temporary address like `https://some-random-words.trycloudflare.com`.
+
+| You want… | Domain needed? |
+|-----------|----------------|
+| Websites, apps, MCP servers (tutorials 1–3b) | **No.** They live at `<name>.<you>.workers.dev` for free |
+| Show a home service to someone for an afternoon (Part A) | **No.** Free `trycloudflare.com` address that changes every time |
+| A **permanent** address for a home service, with a login (Parts B–D) | **Yes.** Cloudflare doesn't give out free domains |
+
+**Cheapest sensible way to buy one:** in the Cloudflare dashboard → **Domain Registration →
+Register Domains**. Cloudflare sells at cost (no markup, same price every year) and the domain is
+ready to use immediately. Prices change, so check the search page.
+
+| Pick | About (per year, Dec 2026) | Good for |
+|------|----------------------------|----------|
+| `.com` | $11 | Something you'll keep. Everyone recognises it |
+| `.uk`, `.us`, `.fyi` | $5–7 | Cheapest that stay cheap every year |
+| `.xyz` | $13.50 on Cloudflare | Not actually cheaper on Cloudflare. Elsewhere it's ~$2 the first year but $14–26 after |
+
+> ⚠️ Watch out for "first year $1–5" deals (`.online`, `.site`, `.store`, `.xyz` elsewhere): they often
+> renew at $15–40. Domains renew automatically and payments aren't refundable. A domain bought at
+> another shop works too, but you must point its *nameservers* to Cloudflare (minutes, up to 24 h).
 
 > **Which computer?** A tunnel works only while the computer running `cloudflared` is on. Practise on
 > your own PC (Part A). For the permanent setup (Part B), install `cloudflared` on the always-on
@@ -24,7 +49,7 @@ Cloudflare Access (Zero Trust), SSH over a tunnel.
 Start your tutorial-1 website locally: **Terminal → Run Task… → ▶ Run a project locally** →
 `01-website`. Note the port it prints (usually `http://localhost:3000`).
 
-Open a **second terminal tab** (**Ctrl+Shift+T**) and run:
+Open a **second terminal** (click the **+** at the top-right of the terminal panel) and run:
 
 ```powershell
 cloudflared tunnel --url http://localhost:3000
@@ -41,10 +66,15 @@ Ctrl+C kills it.
 cloudflared tunnel --url http://localhost:3000 --allowed-mail you@example.com
 ```
 
-Visitors get an email PIN before they see anything.
+Visitors get an email PIN before they see anything. Without `--allowed-mail`, **anyone who has the
+link can open it**, so only use the plain version for harmless things like your tutorial website.
 
-Quick tunnels are for demos and webhooks: random URL, no uptime guarantee, no SSE. For a permanent
-setup, continue to Part B.
+Quick tunnels are for demos: the address **changes every time** you start it, it stops when you press
+Ctrl+C or the computer sleeps, and there's no uptime guarantee. For something permanent, continue
+to Part B (needs a domain, see above).
+
+> Home Assistant via a quick tunnel: the website works, but the Home Assistant **phone app** can't do
+> the email-PIN login. For the app, use the permanent setup.
 
 > Sharing a `cf dev` server this way? Vite blocks unknown hostnames. Add the trycloudflare hostname to
 > `server.allowedHosts` in `vite.config.ts`.
@@ -162,7 +192,7 @@ cf dns records create --zone yourdomain.com --body '{"type":"CNAME","name":"ha",
 cf tunnels run --token <TUNNEL_TOKEN>
 ```
 
-> JSON inside commands is fiddly on Windows (quotes get mangled). Easiest: ask Claude to run these
+> JSON inside commands is fiddly on Windows (quotes get mangled). Easiest: ask your AI to run these
 > for you, using `--dry-run` first.
 
 **Locally-managed with `cloudflared` + a YAML file** (see
@@ -182,7 +212,7 @@ This part is for the curious. Part B is simpler and recommended.
 Use the agent for this, e.g.:
 
 > 💬 Using projects/04-tunnel/config.example.yml as a template, write my ~/.cloudflared/config.yml for
-> these services: <list>. Include a catch-all 404. Explain each ingress rule. Don't run anything.
+> these services: [list them here]. Include a catch-all 404. Explain each ingress rule. Don't run anything.
 
 ---
 
@@ -203,4 +233,4 @@ Use the agent for this, e.g.:
 | Redirect loops / "too many redirects" | Service forces HTTPS itself. Point the route at its HTTPS port + **No TLS Verify**, or turn off its redirect |
 | Home Assistant `400 Bad Request` | Add `use_x_forwarded_for: true` + `trusted_proxies` (the cloudflared IP) to HA's `http:` config |
 
-Next → [5 · Where to go next](05-next-steps.md)
+Next → [5 · Where to go next](05-next-steps.md) · or jump to the finale: [7 · Capstone: ChatGPT talks to your home server](07-capstone-home-ai.md)

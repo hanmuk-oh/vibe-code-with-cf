@@ -12,17 +12,17 @@ Answer these in one sentence each:
 - **What is it?** *"A website for my bakery"* / *"a shared shopping list for my family"*
 - **Who uses it?** *Just me / my family / anyone on the internet*
 - **Does it need to remember things people type?** *No → website. Yes → app with a database.*
-- **Should Claude be able to use it as a tool?** *Yes → MCP server.*
+- **Should your AI be able to use it as a tool?** *Yes → MCP server.*
 - **Does it run on a computer at home?** *Yes → tunnel (tutorial 4).*
 
 ### 2. Pick a starting point
 
-| Your idea | Type in Claude | Based on |
+| Your idea | Type in your AI (Codex: `$` instead of `/`) | Based on |
 |-----------|----------------|----------|
 | Portfolio, landing page, menu, event page, CV | `/new-website <your idea>` | Tutorial 1 |
 | Something people fill in / save / share | `/new-app <your idea>` | Tutorial 2 |
-| A tool Claude can use | `/new-mcp <your idea>` | Tutorial 3 |
-| …that only you may use, from Claude / ChatGPT / Grok | then `/add-oauth <folder>` | Tutorial 3b |
+| A tool your AI can use | `/new-mcp <your idea>` | Tutorial 3 |
+| …that only you may use, from ChatGPT / Claude / Grok | then `/add-oauth <folder>` | Tutorial 3b |
 | Show a home service (NAS, Home Assistant) on the internet | Follow [tutorial 4](04-tunnel-home-server.md) | Tutorial 4 |
 
 Example:
@@ -31,7 +31,7 @@ Example:
 /new-website a one-page site for my yoga classes: schedule, prices, contact form link, calm green colors
 ```
 
-Claude asks a few questions, creates `projects/<your-name>/`, and builds a first version.
+Your AI asks a few questions, creates `projects/<your-name>/`, and builds a first version.
 
 ### 3. Improve it in small steps
 
@@ -51,7 +51,7 @@ After each change you like: *"commit this"*.
 /deploy <your-folder-name>
 ```
 
-Claude checks it, shows you what will happen, and **asks before going live**.
+Your AI checks it, shows you what will happen, and **asks before going live**.
 You get a `https://<name>.<you>.workers.dev` link to share.
 
 ### 5. Make it real (optional)
@@ -63,7 +63,7 @@ You get a `https://<name>.<you>.workers.dev` link to share.
 ## Save your work to your own GitHub
 
 If you got this course by cloning someone else's repo, your changes are only on your computer.
-To back them up, ask Claude:
+To back them up, use `/backup-to-github`, or ask your AI:
 
 > 💬 Create a new private GitHub repo called my-cloudflare-projects under my account and push this folder
 > to it. I'm on Windows; use the gh CLI and walk me through the login if needed.
@@ -73,10 +73,12 @@ To back them up, ask Claude:
 1. **One change per message.** Big vague requests → big messy results.
 2. **Look at it after every change.** Don't stack 5 changes before checking.
 3. **Commit when it works.** Then you can always say *"go back to the last commit"*.
-4. **Never paste passwords or API keys into the chat or the code.** Ask Claude *"how do I store this secret safely?"*
-5. **Things that go live ask first.** If Claude wants to deploy, delete, or change DNS, read what it says before you say yes.
+4. **Never paste passwords or API keys into the chat or the code.** Ask your AI *"how do I store this secret safely?"*
+5. **Things that go live ask first.** If your AI wants to deploy, delete, or change DNS, read what it says before you say yes.
 
 ## Stuck?
 
-Paste the full error into Claude and say: *"I'm a beginner on Windows. What does this mean and what
+Paste the full error into your AI (or use `/fix-error`) and say: *"I'm a beginner on Windows. What does this mean and what
 should I do, step by step?"*
+
+Next → [7 · Capstone: ChatGPT talks to your home server](07-capstone-home-ai.md)

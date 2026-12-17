@@ -1,6 +1,6 @@
 # 3b · Add a login (OAuth) to your MCP server
 
-**Goal:** only **you** (and people you allow) can use your MCP server, from **Claude, ChatGPT,
+**Goal:** only **you** (and people you allow) can use your MCP server, from **ChatGPT, Claude,
 Grok, or any AI app** that supports MCP. When you connect it, a login window pops up:
 *"Sign in with GitHub → Allow"*, and then it just works.
 **Time:** 1–2 hours. **Needs:** tutorial 3 finished, and a GitHub account.
@@ -52,6 +52,8 @@ so every app works:
 | AI app | Logs in with OAuth? | Notes |
 |--------|---------------------|-------|
 | **Claude** (claude.ai, Desktop, Code) | ✅ Yes | Settings → Connectors → *Add custom connector* |
+| **Codex** (ChatGPT in VS Code) | ✅ Yes | Added in `.codex/config.toml`, then you log in once |
+| **GitHub Copilot** (VS Code) | ✅ Yes | Added in `.mcp.json`; VS Code opens the login |
 | **ChatGPT** | ✅ Yes (developer mode / apps) | Prefers *Client ID Metadata Documents* (CIMD); also supports *Dynamic Client Registration* (DCR). No "machine-to-machine" logins |
 | **Grok** | ⚠️ Check | grok.com → Connectors → *New Connector → Custom*. xAI's docs confirm OAuth for built-in connectors, but for custom servers only "complete any required authentication". The xAI API sends a **bearer token**. Use [Plan B](#plan-b-api-key-for-apps-without-oauth) if OAuth doesn't work |
 | **MCP Inspector** | ✅ Yes | Great for testing |
@@ -90,11 +92,11 @@ This is how your login server asks GitHub *"who is this person?"*.
 
 > Prefer **Google** login (e.g. to use Google APIs in your tools later)? Same idea: Google Cloud
 > Console → *APIs & Services → Credentials → OAuth client ID (Web application)*, with the same
-> callback URL. Tell Claude "use Google instead of GitHub" in step 3.
+> callback URL. Tell your AI "use Google instead of GitHub" in step 3.
 
 ## Step 3: Build the login Worker (`my-auth`)
 
-Ask Claude:
+Ask your AI:
 
 > 💬 Create a new project with `cf init projects/03b-auth-server` (npm), Worker name `my-auth`.
 > Install @cloudflare/workers-oauth-provider@latest and hono.
@@ -107,10 +109,12 @@ Ask Claude:
 > - "Sign in with GitHub" using beginUpstream / finishUpstream with PKCE, callback at /callback
 > - an **allowlist**: env.ALLOWED_GITHUB_LOGINS (comma-separated). If it's empty, refuse everyone.
 >   If the GitHub login is not on the list, show a clear "not allowed" page and do NOT call completeAuthorization
-> - export the class as `AuthServer` (WorkerEntrypoint) with `fetch` and `validateToken`
+> - a **named** export `export class AuthServer extends WorkerEntrypoint` with `fetch` and `validateToken`
+>   (the MCP server's Service Binding calls it by that name), and use it as the default export too
 > - bindings in cloudflare.config.ts: KV `OAUTH_KV`, vars ISSUER and MCP_SERVER_URL and ALLOWED_GITHUB_LOGINS,
 >   and the `global_fetch_strictly_public` compatibility flag
-> - secrets GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET must come from `.dev.vars` / `cf workers secrets`, never from code
+> - secrets GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET are read from env, never written in code
+>   (I'll put them in `.env.production` and deploy with `--secrets-file`)
 > Explain each part in simple words when you're done.
 
 **Check its work for these 5 things** (they are the security-critical parts):
@@ -137,12 +141,13 @@ const { redirectTo } = await oauth.completeAuthorization({ request: original, us
 
 ## Step 4: Lock your MCP server
 
-Ask Claude:
+Ask your AI:
 
 > 💬 In projects/03-mcp-server, make the server an OAuth **resource server** following Cloudflare's
 > "MCP Authorization" docs:
 > - add a Service Binding `AUTH_SERVER` to the Worker `my-auth`, entrypoint `AuthServer`, in cloudflare.config.ts
 > - add var MCP_SERVER_URL and AUTH_SERVER_URL (= ISSUER)
+> - read env at the top level with `import { env } from "cloudflare:workers"`
 > - wrap the existing `createMcpHandler` in `OAuthResourceServer` with
 >   `validateToken: (env) => env.AUTH_SERVER.validateToken`
 > - require scope `mcp:read` for everything; tools that change data also need `mcp:write`
@@ -152,6 +157,8 @@ Ask Claude:
 The heart of it (from Cloudflare's docs):
 
 ```ts
+import { env } from "cloudflare:workers";   // lets the config below read your vars
+
 export default new OAuthResourceServer<Env, AuthProps>({
   resourceMetadata: {
     resource: env.MCP_SERVER_URL,            // tokens for any other server are rejected
@@ -170,21 +177,17 @@ export default new OAuthResourceServer<Env, AuthProps>({
 
 ## Step 5: Secrets
 
-**For local testing**, create `projects/03b-auth-server/.dev.vars` (already git-ignored):
+In VS Code, create a new file `projects/03b-auth-server/.env.production` (the `.env.*` files are
+already git-ignored, so they never go to GitHub) and paste in the two values from your GitHub OAuth App:
 
 ```
 GITHUB_CLIENT_ID=paste-here
 GITHUB_CLIENT_SECRET=paste-here
 ```
 
-**For the live server** (run inside `projects/03b-auth-server`; it asks you to paste each value):
-
-```powershell
-cf workers secrets update GITHUB_CLIENT_ID
-cf workers secrets update GITHUB_CLIENT_SECRET
-```
-
-(If the command name differs in your version, run `cf cli search "set a worker secret"`.)
+Save it. **Type the values into the file yourself. Don't paste them into the AI chat.**
+The next step uploads them to Cloudflare as encrypted secrets with `cf deploy --secrets-file .env.production`
+(the deploy skill does this for you when it sees the file).
 
 ## Step 6: Deploy (login Worker first!)
 
@@ -195,9 +198,12 @@ The MCP server links to `my-auth`, so `my-auth` must exist first.
 /deploy 03-mcp-server
 ```
 
+(In Codex type `$deploy` instead of `/deploy`.) By hand, inside `projects/03b-auth-server`, the first
+command is `cf deploy --secrets-file .env.production`.
+
 > Testing OAuth on your own computer means running two Workers together plus a second GitHub OAuth
 > App with `http://localhost` callbacks. That's an advanced setup. For learning, test on the deployed
-> versions. Ask Claude if you want the local setup.
+> versions. Ask your AI if you want the local setup.
 
 ## Step 7: Test with MCP Inspector
 
@@ -216,13 +222,20 @@ npx @modelcontextprotocol/inspector@latest
 **Claude (claude.ai / Desktop):** Settings → **Connectors** → **Add custom connector** → paste the
 MCP_SERVER_URL → **Connect** → log in → Allow.
 
-**Claude Code** (VS Code terminal):
+**Claude Code:** add the server to `.mcp.json` as in
+[tutorial 3, step 5](03-mcp-server.md#step-5-deploy--connect-your-ai). Then type `/mcp` in Claude Code,
+pick `my-tools`, and choose **Authenticate**.
 
-```powershell
-claude mcp add --transport http my-tools https://03-mcp-server.<you>.workers.dev/mcp
-```
+**Codex (ChatGPT in VS Code):** add the server to `.codex/config.toml` exactly as in
+[tutorial 3, step 5](03-mcp-server.md#step-5-deploy--connect-your-ai). Start a new Codex chat and ask it
+to use `my-tools`; it opens the login in your browser. If it doesn't, ask Codex:
+*"help me log in to the my-tools MCP server"*.
 
-Then type `/mcp` in Claude Code, pick `my-tools`, and choose **Authenticate**.
+**GitHub Copilot (VS Code):** add the server to `.mcp.json` as in tutorial 3, step 5. VS Code shows a
+sign-in prompt for `my-tools` → **Allow** → log in in the browser.
+
+**Grok Build:** ask it to add the server (tutorial 3, step 5). It asks you to log in the first time
+it uses a tool.
 
 **ChatGPT:** Settings → **Apps & Connectors** → **Advanced settings** → turn on **Developer mode** →
 **Create** (custom connector) → paste the MCP_SERVER_URL → Authentication: **OAuth** → Create →
@@ -241,7 +254,9 @@ Some apps and APIs (e.g. xAI's API "remote MCP" tool) send a fixed **bearer toke
 of doing a login flow. You can offer a *second* door that accepts a long random key:
 
 > 💬 In projects/03-mcp-server, add a separate route `/mcp-key` that only accepts
-> `Authorization: Bearer <MCP_API_KEY>` (secret from `cf workers secrets`, compared in constant time).
+> `Authorization: Bearer <MCP_API_KEY>` (secret from `.env.production`, compared in constant time).
+> Check `/mcp-key` FIRST in the Worker's fetch, before OAuthResourceServer sees the request
+> (otherwise it demands an OAuth login).
 > On success, call createMcpHandler with `{ route: "/mcp-key", authContext: { props: { login: "api-key" } } }`.
 > Read-only tools only on this route. Generate a strong key for me and tell me how to store it.
 

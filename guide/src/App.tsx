@@ -10,6 +10,7 @@ import {
   type Tutorial,
 } from "./content";
 import { Markdown } from "./Markdown";
+import { AiPicker, DidItWork, VibeDemo } from "./Interactive";
 import { markDone, resetProgress, setLast, useStore } from "./store";
 
 /* ---------- routing: #/<tutorial>/<step>?a=<anchor> ---------- */
@@ -62,7 +63,7 @@ function Header() {
 /* ---------- home ---------- */
 
 function Home() {
-  const { done, last } = useStore();
+  const { done, last, ai } = useStore();
   const started = Object.values(done).some((d) => d.length > 0);
   return (
     <main className="home">
@@ -72,8 +73,8 @@ function Home() {
           Build your own website, app and AI&nbsp;tools by <em>chatting</em>.
         </h1>
         <p className="lede">
-          You describe what you want. Claude writes the code. Cloudflare puts it on the internet. This guide walks
-          you through every click, one small step at a time.
+          You describe what you want. An AI assistant (ChatGPT, Claude, Copilot or Grok) writes the code. Cloudflare
+          puts it on the internet. This guide walks you through every click, one small step at a time.
         </p>
         <div className="hero-actions">
           <a className="btn btn-primary" href={started && last ? last : "#/setup/1"}>
@@ -85,13 +86,28 @@ function Home() {
         </div>
       </section>
 
+      <section className="panel demo-panel">
+        <h2>This is what it looks like</h2>
+        <p className="panel-lede">You type a wish in the AI chat. The AI edits the files. You look at the result.</p>
+        <VibeDemo />
+      </section>
+
+      <section className="panel" id="pick-ai">
+        <h2>Which AI will you use?</h2>
+        <p className="panel-lede">
+          Pick one. The guide will show the steps for that assistant. You can change it any time.
+          {ai ? "" : " Not sure? ChatGPT (Codex) is a good start if you already pay for ChatGPT."}
+        </p>
+        <AiPicker />
+      </section>
+
       <section className="panel">
         <h2>How vibe coding works</h2>
         <img className="diagram" src={imageUrl("images/loop.svg")} alt="Describe, build, look, check, publish, repeat" />
         <div className="three">
           <div>
             <strong>You don't type code.</strong>
-            <p>You tell Claude what you want in plain words, like "add a dark mode button".</p>
+            <p>You tell the AI what you want in plain words, like "add a dark mode button".</p>
           </div>
           <div>
             <strong>You check every step.</strong>
@@ -233,17 +249,26 @@ function TutorialPage({ tutorial, step, anchor }: { tutorial: Tutorial; step: nu
       : "#/"
     : routeHash(tutorial.slug, step + 1);
 
+  const nextLabel = isLast
+    ? nextTutorial
+      ? `Yes! Next tutorial: ${nextTutorial.short} →`
+      : "Yes! Finish the course 🎉"
+    : `Yes, next: ${cleanStepTitle(tutorial.steps[step + 1].title)} →`;
+
   return (
     <div className="layout">
       <Sidebar current={tutorial} step={step} open={menuOpen} onClose={() => setMenuOpen(false)} />
       {menuOpen && <div className="scrim" onClick={() => setMenuOpen(false)} />}
       <main className="content">
         <div className="progress" aria-hidden="true">
-          <span style={{ width: `${pct}%` }} />
+          <span style={{ transform: `scaleX(${pct / 100})` }} />
         </div>
-        <button className="menu-btn" onClick={() => setMenuOpen(true)}>
-          ☰ Steps
-        </button>
+        <div className="content-tools">
+          <button className="menu-btn" onClick={() => setMenuOpen(true)}>
+            ☰ Steps
+          </button>
+          <AiPicker compact />
+        </div>
         <p className="eyebrow">
           {tutorial.emoji} Tutorial {tutorial.num}: {tutorial.title} · Step {step + 1} of {tutorial.steps.length}
         </p>
@@ -253,22 +278,18 @@ function TutorialPage({ tutorial, step, anchor }: { tutorial: Tutorial; step: nu
 
         <Markdown key={`${tutorial.slug}-${step}`} source={current.body} tutorial={tutorial} checkKey={`${tutorial.slug}:${step}`} />
 
-        <nav className="stepnav" aria-label="Step navigation">
-          {step > 0 ? (
-            <a className="btn btn-ghost" href={routeHash(tutorial.slug, step - 1)}>
-              ← Back
-            </a>
-          ) : (
-            <span />
-          )}
-          <a className="btn btn-primary" href={nextHref} onClick={() => markDone(tutorial.slug, step)}>
-            {isLast
-              ? nextTutorial
-                ? `Done! Next: ${nextTutorial.short} →`
-                : "Finish the course 🎉"
-              : `Next: ${cleanStepTitle(tutorial.steps[step + 1].title)} →`}
-          </a>
-        </nav>
+        <DidItWork
+          tutorial={tutorial}
+          step={step}
+          nextHref={nextHref}
+          nextLabel={nextLabel}
+          onNext={() => markDone(tutorial.slug, step)}
+        />
+        {step > 0 && (
+          <p className="back-link">
+            <a href={routeHash(tutorial.slug, step - 1)}>← Back to: {cleanStepTitle(tutorial.steps[step - 1].title)}</a>
+          </p>
+        )}
         <p className="source-note">
           Reading the Markdown instead?{" "}
           <a href={`${REPO_URL}/blob/main/docs/${tutorial.file}`} target="_blank" rel="noreferrer">

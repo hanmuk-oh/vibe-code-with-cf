@@ -1,0 +1,3 @@
+# never commit these
+.home-api-key
+data/

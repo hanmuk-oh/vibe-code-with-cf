@@ -2,7 +2,7 @@
 
 **Goal:** your own website, live at `https://<name>.<you>.workers.dev`, and later on your own domain.
 **Time:** about 30 minutes.
-**You learn:** previewing a site on your computer, changing it by chatting with Claude, publishing
+**You learn:** previewing a site on your computer, changing it by chatting with your AI, publishing
 ("deploying") with Cloudflare, custom domains.
 
 > **"Isn't this Cloudflare Pages?"** Cloudflare used to recommend *Pages* for websites. Since 2025–26
@@ -21,7 +21,7 @@ projects/01-website/
 └── public/          ← everything in here goes on the internet
     ├── index.html   ← the homepage
     ├── style.css    ← colors, fonts, layout
-    └── 404.html     ← shown for pages that don't exist
+    └── 404.html     ← a "page not found" page (ask your AI to switch it on, see Troubleshooting)
 ```
 
 ## Step 2: Preview it on your computer
@@ -44,7 +44,7 @@ Leave it running. When files change, refresh the browser.
 
 ## Step 3: Make it yours, by chatting
 
-Open the Claude panel and send these **one at a time**. Refresh the browser after each one.
+Open your AI's chat (Codex, Claude, Copilot or Grok) and send these **one at a time**. Refresh the browser after each one.
 
 > 💬 In projects/01-website/public, personalise the homepage for me: my name is ___, I work as ___,
 > and I'm into ___. Keep it a single page, no frameworks.
@@ -61,14 +61,14 @@ Open the Claude panel and send these **one at a time**. Refresh the browser afte
 - Something looks broken? Take a screenshot (**Win+Shift+S**), paste it into the chat, and say *"fix this"*.
 - Want to undo? *"Undo your last change."*
 
-**Save a checkpoint** when you like it. Ask Claude: *"commit my changes with a short message"*.
+**Save a checkpoint** when you like it: use the skill `/save-checkpoint` (Codex: `$save-checkpoint`), or just say *"save a checkpoint"*.
 (A commit is a save point you can always go back to.)
 
 ## Step 4: Publish it 🚀
 
 Make sure you're logged in (**Terminal → Run Task… → 🔑 Log in to Cloudflare**), then either:
 
-- In Claude: **`/deploy 01-website`** (it checks everything, shows a preview, and asks before going live), or
+- With the **deploy** skill: **`/deploy 01-website`** (Codex: **`$deploy 01-website`**) (it checks everything, shows a preview, and asks before going live), or
 - **Terminal → Run Task… → 🚀 Deploy a project to Cloudflare** → `01-website`
 
 Behind the scenes this runs `cf deploy ./public`, which uploads the `public` folder.
@@ -81,7 +81,11 @@ https://vibe-site.<your-subdomain>.workers.dev
 
 Open it on your phone. That's your website, served from data centers worldwide. 🎉
 
-> **First time ever?** Cloudflare may ask you to pick a `workers.dev` subdomain (e.g. your nickname).
+> **No domain needed.** Every Cloudflare account gets a free `workers.dev` address. The first time
+> you publish, Cloudflare asks you to pick your **subdomain**, the middle part of
+> `vibe-site.<your-subdomain>.workers.dev`. **Choose carefully:** it's shared by everything you ever
+> publish on this account, and changing it later changes all your links. Pick something you're happy
+> to show the world (e.g. `pixel-bakery`, `sams-lab`), not your full name.
 >
 > **Want a different name than `vibe-site`?** Change `"name"` in `projects/01-website/package.json`
 > and deploy again. It becomes a *new* site; delete the old one in the dashboard if you like.
@@ -90,7 +94,7 @@ Open it on your phone. That's your website, served from data centers worldwide. 
 
 ## Step 5: Use your own domain (optional)
 
-Needs a domain on Cloudflare (see [Setup → step 4](00-setup.md#4-a-domain-optional-skip-until-tutorial-4)).
+Needs a domain on Cloudflare (optional, see [Do I have to buy a domain?](04-tunnel-home-server.md#do-i-have-to-buy-a-domain)).
 
 1. Go to https://dash.cloudflare.com → **Workers & Pages** → click **vibe-site**.
 2. **Settings** → **Domains & Routes** → **Add** → **Custom domain**.
@@ -99,7 +103,10 @@ Needs a domain on Cloudflare (see [Setup → step 4](00-setup.md#4-a-domain-opti
 
 ## Step 6: Auto-publish when you save to GitHub (optional)
 
-Dashboard → **vibe-site** → **Settings** → **Builds** → **Connect** → pick your GitHub repo, then set:
+This needs **your own** copy of the code on GitHub (not the course repo). If you haven't made one yet, run
+**`/backup-to-github`** first (Codex: **`$backup-to-github`**).
+
+Then: Dashboard → **vibe-site** → **Settings** → **Builds** → **Connect** → pick your GitHub repo, then set:
 
 | Setting | Value |
 |---------|-------|
@@ -123,6 +130,7 @@ From then on, each time you push to GitHub, the site updates by itself.
 | "running scripts is disabled on this system" | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` in the terminal, answer Y |
 | "Not logged in" / authentication error | **Run Task → 🔑 Log in to Cloudflare** |
 | Live site still shows the old version | Hard refresh: **Ctrl+F5** |
-| Anything else | Copy the whole error, paste it into Claude, and ask *"what does this mean and how do I fix it?"* |
+| Missing pages show a plain error, not your 404.html | Ask your AI: *"make Cloudflare serve public/404.html for missing pages (assets not-found handling `404-page`)"* |
+| Anything else | Copy the whole error, paste it into your AI (or use `/fix-error`), and ask *"what does this mean and how do I fix it?"* |
 
 Next → [2 · Build a web application](02-web-app.md) · or → [Build your own website](06-build-your-own.md)

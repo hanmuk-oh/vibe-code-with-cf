@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
-  <title id="t">VS Code layout for this course: files on the left, the guide in the middle, the terminal at the bottom, the Claude chat on the right</title>
+  <title id="t">VS Code layout for this course: files on the left, the guide in the middle, the terminal at the bottom, your AI chat on the right</title>
   <rect width="900" height="430" rx="20" fill="#FBF8F3"/>
   <g transform="translate(30 24)">
     <rect width="840" height="372" rx="14" fill="#1F1D1A"/>
@@ -22,24 +22,24 @@
     <rect x="228" y="102" width="260" height="10" rx="5" fill="#E6DED3"/>
     <rect x="228" y="122" width="320" height="10" rx="5" fill="#E6DED3"/>
     <rect x="228" y="146" width="320" height="44" rx="8" fill="#FDE8D6"/>
-    <text x="242" y="173" font-size="13" fill="#1F1D1A">💬 prompt to paste into Claude</text>
+    <text x="242" y="173" font-size="13" fill="#1F1D1A">💬 prompt to paste into your AI</text>
     <rect x="208" y="254" width="380" height="108" rx="8" fill="#0F0E0C"/>
     <text x="222" y="278" font-size="12" font-weight="700" fill="#B8AFA3">TERMINAL</text>
     <text x="222" y="304" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#5BC466">PS&gt; npm run dev</text>
     <text x="222" y="326" font-size="13" font-family="ui-monospace, Consolas, monospace" fill="#F3EFE8">Local: http://localhost:3000</text>
     <rect x="596" y="36" width="234" height="326" rx="8" fill="#2B2925"/>
-    <text x="612" y="62" font-size="12" font-weight="700" fill="#F38020">✳ CLAUDE</text>
+    <text x="612" y="62" font-size="12" font-weight="700" fill="#F38020">💬 YOUR AI</text>
     <rect x="612" y="80" width="200" height="46" rx="10" fill="#3A3732"/>
     <text x="624" y="108" font-size="13" fill="#F3EFE8">/new-website a bakery…</text>
     <rect x="612" y="138" width="200" height="74" rx="10" fill="#F3EFE8"/>
     <text x="624" y="164" font-size="13" fill="#1F1D1A">Done! Run the preview</text>
     <text x="624" y="186" font-size="13" fill="#1F1D1A">task to see it.</text>
     <rect x="612" y="316" width="200" height="34" rx="10" fill="#3A3732" stroke="#F38020"/>
-    <text x="624" y="338" font-size="13" fill="#B8AFA3">Ask Claude…</text>
+    <text x="624" y="338" font-size="13" fill="#B8AFA3">Ask your AI…</text>
   </g>
   <g font-size="14" font-weight="700" fill="#B35A0E" text-anchor="middle">
     <text x="135" y="420">① your files</text>
     <text x="428" y="420">② the guide  ·  ③ the terminal</text>
-    <text x="743" y="420">④ Claude chat</text>
+    <text x="743" y="420">④ AI chat</text>
   </g>
 </svg>

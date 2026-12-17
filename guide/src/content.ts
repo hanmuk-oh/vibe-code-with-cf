@@ -16,6 +16,38 @@ const imageUrls = import.meta.glob("../../docs/images/*", {
 export const REPO_URL = "https://github.com/hanmuk-oh/vibe-code-with-cf";
 export const LAST_CHECKED = "18 December 2026";
 
+/** The AI assistants the course supports. `id` matches `<details data-ai="…">` blocks in the docs. */
+export interface Ai {
+  id: string;
+  name: string;
+  short: string;
+  where: string;
+  mark: string;
+}
+
+export const AIS: Ai[] = [
+  { id: "chatgpt", name: "ChatGPT (Codex)", short: "Codex", where: "the Codex panel", mark: "◎" },
+  { id: "claude", name: "Claude (Claude Code)", short: "Claude", where: "the Claude panel", mark: "✳" },
+  { id: "copilot", name: "GitHub Copilot", short: "Copilot", where: "the Copilot Chat panel", mark: "◈" },
+  { id: "grok", name: "Grok", short: "Grok", where: "your Grok chat", mark: "✕" },
+];
+
+/** The course's skills. In Codex they're called with `$name`, everywhere else with `/name`. */
+export const SKILLS = [
+  "check-setup", "new-website", "new-app", "new-mcp", "add-oauth", "deploy", "fix-error",
+  "save-checkpoint", "undo", "explain-project", "make-it-look-good", "safety-check",
+  "cloudflare-docs", "backup-to-github",
+];
+
+export function skillFor(text: string, ai?: string) {
+  if (ai !== "chatgpt") return text;
+  return text.replace(/^\/([a-z-]+)(?=\s|$)/, (m, name: string) => (SKILLS.includes(name) ? "$" + name : m));
+}
+
+export function getAi(id?: string) {
+  return AIS.find((a) => a.id === id);
+}
+
 export interface TutorialMeta {
   slug: string;
   file: string;
@@ -27,14 +59,15 @@ export interface TutorialMeta {
 }
 
 export const META: TutorialMeta[] = [
-  { slug: "setup", file: "00-setup.md", num: "0", emoji: "🧰", short: "Get set up", time: "30–45 min", outcome: "A computer ready to build, with Claude inside VS Code" },
+  { slug: "setup", file: "00-setup.md", num: "0", emoji: "🧰", short: "Get set up", time: "45 min", outcome: "A computer ready to build, with your AI inside VS Code" },
   { slug: "website", file: "01-static-website.md", num: "1", emoji: "🌐", short: "Build a website", time: "30 min", outcome: "Your own website, live on the internet" },
   { slug: "web-app", file: "02-web-app.md", num: "2", emoji: "📝", short: "Build a web app", time: "1–2 h", outcome: "A guestbook that saves messages in a database" },
-  { slug: "mcp", file: "03-mcp-server.md", num: "3", emoji: "🤖", short: "Build an MCP server", time: "1 h", outcome: "Your own tools that Claude can use" },
-  { slug: "oauth", file: "03b-mcp-oauth.md", num: "3b", emoji: "🔐", short: "Add a login (OAuth)", time: "1–2 h", outcome: "Only you can use your tools, from Claude, ChatGPT, Grok…" },
+  { slug: "mcp", file: "03-mcp-server.md", num: "3", emoji: "🤖", short: "Build an MCP server", time: "1 h", outcome: "Your own tools that your AI can use" },
+  { slug: "oauth", file: "03b-mcp-oauth.md", num: "3b", emoji: "🔐", short: "Add a login (OAuth)", time: "1–2 h", outcome: "Only you can use your tools, from ChatGPT, Claude, Grok…" },
   { slug: "tunnel", file: "04-tunnel-home-server.md", num: "4", emoji: "🏠", short: "Reach your home server", time: "1 h", outcome: "A service at home, safely reachable from anywhere" },
   { slug: "next", file: "05-next-steps.md", num: "5", emoji: "🧭", short: "Where to go next", time: "browse", outcome: "Ideas and building blocks to combine" },
   { slug: "your-own", file: "06-build-your-own.md", num: "6", emoji: "✨", short: "Build your own", time: "∞", outcome: "Your own idea, live on the internet" },
+  { slug: "capstone", file: "07-capstone-home-ai.md", num: "7", emoji: "🏆", short: "Capstone: AI → home", time: "1–2 h", outcome: "ChatGPT safely uses a service on your own computer or VPS" },
 ];
 
 export interface Step {
@@ -105,7 +138,7 @@ export function getTutorial(slug: string) {
 
 /** "Step 4: Publish it 🚀" → "Publish it 🚀" (the guide shows its own step numbers). */
 export function cleanStepTitle(title: string) {
-  return title.replace(/^Step\s+\d+\s*[:·-]\s*/i, "").replace(/[`*]/g, "");
+  return title.replace(/^Step\s+\d+[A-Z]?\s*[:·-]\s*/i, "").replace(/[`*]/g, "");
 }
 
 export function imageUrl(src: string) {

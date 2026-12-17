@@ -1,0 +1,13 @@
+{
+  "name": "home-api",
+  "private": true,
+  "type": "module",
+  "description": "Tutorial 7: a tiny home service that runs on your own computer or VPS (not on Cloudflare)",
+  "scripts": {
+    "make-key": "node make-key.mjs",
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "deploy": "node -e \"console.log('This project runs on your own computer or VPS, not on Cloudflare. See docs/07-capstone-home-ai.md')\""
+  },
+  "engines": { "node": ">=22" }
+}

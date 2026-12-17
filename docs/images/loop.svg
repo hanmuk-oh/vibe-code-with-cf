@@ -9,13 +9,13 @@
       <rect width="136" height="116" rx="16" fill="#fff" stroke="#E6DED3" stroke-width="2"/>
       <text x="68" y="44" font-size="30">💬</text>
       <text x="68" y="76" font-size="17" font-weight="700" fill="#1F1D1A">Describe</text>
-      <text x="68" y="98" font-size="13" fill="#6B655C">tell Claude</text>
+      <text x="68" y="98" font-size="13" fill="#6B655C">tell your AI</text>
     </g>
     <g transform="translate(206 40)">
       <rect width="136" height="116" rx="16" fill="#fff" stroke="#E6DED3" stroke-width="2"/>
       <text x="68" y="44" font-size="30">🛠️</text>
       <text x="68" y="76" font-size="17" font-weight="700" fill="#1F1D1A">Build</text>
-      <text x="68" y="98" font-size="13" fill="#6B655C">Claude writes code</text>
+      <text x="68" y="98" font-size="13" fill="#6B655C">AI writes code</text>
     </g>
     <g transform="translate(372 40)">
       <rect width="136" height="116" rx="16" fill="#fff" stroke="#E6DED3" stroke-width="2"/>

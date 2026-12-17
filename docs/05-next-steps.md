@@ -21,16 +21,16 @@ Before any of these, the agent should check the `cloudflare-docs` MCP, and so sh
 
 ## Project ideas (mix and match)
 
-1. **Link shortener**: Worker + KV, with an MCP tool so Claude can create short links for you.
+1. **Link shortener**: Worker + KV, with an MCP tool so your AI can create short links for you.
 2. **Home dashboard**: a Worker page behind Access that shows status from home services via your tunnel.
-3. **Personal knowledge MCP**: upload notes to R2, embed with Workers AI, search with Vectorize, and expose `search_notes` to Claude.
+3. **Personal knowledge MCP**: upload notes to R2, embed with Workers AI, search with Vectorize, and expose `search_notes` to your AI.
 4. **Webhook inbox**: catch GitHub/Stripe webhooks, store in D1, browse them on a page.
 
 ## Good habits for shipping
 
 - **Previews before prod.** `cf previews deploy` gives you a URL for a branch without touching production.
 - **Git-connected builds.** Dashboard → Worker → Settings → Builds, so every push deploys.
-- **Logs.** `cf observability tail`, or Workers Observability in the dashboard.
+- **Logs.** `cf observability tail --worker <name>` (turn on `observability` in `cloudflare.config.ts` first), or Workers Observability in the dashboard.
 - **Secrets.** `cf workers secrets update` (prod) and `.dev.vars` (local). Never in code.
 - **Costs.** Dashboard → **Billing** / Workers **Metrics**. The free plan has daily limits and returns errors instead of charging you.
 

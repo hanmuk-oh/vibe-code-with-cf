@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
-  <title id="t">Course map: setup, website, web app, MCP server, login, home tunnel, then your own project</title>
+  <title id="t">Course map: setup, website, web app, MCP server, login, home tunnel, your own project, then the capstone: ChatGPT talks to your home server</title>
   <rect width="920" height="380" rx="20" fill="#FBF8F3"/>
-  <path d="M90 130H780Q855 130 855 205Q855 280 780 280H90" fill="none" stroke="#E6DED3" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>
+  <path d="M90 130H780Q855 130 855 205Q855 280 780 280H110" fill="none" stroke="#E6DED3" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>
   <g text-anchor="middle">
     <g transform="translate(90 130)">
       <circle r="34" fill="#fff" stroke="#1F1D1A" stroke-width="2.5"/><text y="10" font-size="28">🧰</text>
@@ -33,7 +33,12 @@
       <text y="-48" font-size="13" font-weight="700" fill="#F38020">4</text>
       <text y="58" font-size="15" font-weight="700" fill="#1F1D1A">Home tunnel</text>
     </g>
-    <g transform="translate(340 280)">
+    <g transform="translate(110 280)">
+      <circle r="34" fill="#1F1D1A"/><text y="10" font-size="28">🏆</text>
+      <text y="-48" font-size="13" font-weight="700" fill="#F38020">7</text>
+      <text y="58" font-size="15" font-weight="700" fill="#1F1D1A">Capstone</text>
+    </g>
+    <g transform="translate(360 280)">
       <circle r="40" fill="#F38020"/><text y="11" font-size="30">✨</text>
       <text y="-52" font-size="13" font-weight="700" fill="#F38020">6</text>
       <text y="64" font-size="15" font-weight="700" fill="#1F1D1A">Your own idea</text>

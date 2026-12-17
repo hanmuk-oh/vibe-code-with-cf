@@ -9,13 +9,13 @@ It has a real frontend, a JSON API, and a SQL database, all in **one Worker**.
 
 ![The browser talks to one Worker, which serves the page and an API that reads and saves messages in a D1 database](images/web-app.svg)
 
-> 🧑‍🏫 **How to use this tutorial:** paste the **💬 prompts** into Claude, one at a time. The
-> code blocks show *roughly what Claude should produce*. You don't have to type them, but skim them
-> so you know what's going on. Any command you can run yourself, you can also ask Claude to run.
+> 🧑‍🏫 **How to use this tutorial:** paste the **💬 prompts** into your AI, one at a time. The
+> code blocks show *roughly what it should produce*. You don't have to type them, but skim them
+> so you know what's going on. Any command you can run yourself, you can also ask your AI to run.
 
 ## Step 1: Create the project
 
-Ask Claude:
+Ask your AI:
 
 > 💬 Create a new Worker project with `cf init projects/02-guestbook` (use npm), then tell me how to run it.
 
@@ -40,7 +40,7 @@ Open http://localhost:5173 and you should see **"Hello World!"**. Stop `cf dev` 
 | `public/` | Static files served before the Worker runs (create it if missing) |
 | `test/index.test.ts` | A test that runs in the real Workers runtime (`npm test`) |
 
-Save a checkpoint: ask Claude *"commit this with a short message"*.
+Save a checkpoint: `/save-checkpoint` (Codex: `$save-checkpoint`).
 
 ## Step 2: Create the database
 
@@ -69,12 +69,13 @@ import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
   worker: {
-    name: "guestbook",
+    name: "02-guestbook",
     entrypoint,
     compatibilityDate: "2026-12-17",
     env: {
       DB: bindings.d1({ id: "<DATABASE_ID>", name: "guestbook" }),
     },
+    observability: { enabled: true }, // turns on logs
   },
 });
 ```
@@ -133,13 +134,13 @@ export default {
 **Check it works** (with `cf dev` running):
 
 - Open http://localhost:5173/api/messages in the browser. You should see `[]` (an empty list).
-- To add a message, open a **second** terminal tab (**Ctrl+Shift+T**) and run:
+- To add a message, open a **second** terminal (click the **+** at the top-right of the terminal panel) and run:
 
   ```powershell
   Invoke-RestMethod -Method Post -Uri http://localhost:5173/api/messages -ContentType "application/json" -Body '{"name":"Me","body":"first!"}'
   ```
   Refresh the browser: your message appears.
-- Easiest of all: ask Claude *"test the API with a POST and a GET and show me the result"*.
+- Easiest of all: ask your AI *"test the API with a POST and a GET and show me the result"*.
 
 <details><summary>🍎 Mac / 🐧 Linux</summary>
 
@@ -172,7 +173,7 @@ Pick a few of these, one prompt each:
 
 ## Step 6: Deploy
 
-Easiest: in Claude, type **`/deploy 02-guestbook`**. It checks the code, offers to create the
+Easiest: use the deploy skill, **`/deploy 02-guestbook`** (Codex: **`$deploy 02-guestbook`**). It checks the code, offers to create the
 table in the live database, shows a dry run, and asks before publishing.
 
 By hand, from `projects/02-guestbook`:
@@ -184,7 +185,7 @@ cf deploy --dry-run
 cf deploy
 ```
 
-Open `https://guestbook.<you>.workers.dev` and sign your own guestbook. 🎉
+Open `https://02-guestbook.<you>.workers.dev` and sign your own guestbook. 🎉
 
 Look at the data in production:
 
@@ -197,10 +198,11 @@ Or open the dashboard: **Storage & Databases → D1 → guestbook → Console**.
 Live logs while you click around:
 
 ```powershell
-cf observability tail
+cf observability tail --worker 02-guestbook
 ```
 
-(If that errors, run `cf cli search "tail worker logs"` to find the right command.)
+(This needs `observability: { enabled: true }` in `cloudflare.config.ts`, as in the example above, and a deploy after adding it.
+No terminal? Dashboard → **Workers & Pages** → **02-guestbook** → **Logs** → **Live**.)
 
 ## ✅ Checkpoint
 

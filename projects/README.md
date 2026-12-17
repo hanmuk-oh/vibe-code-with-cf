@@ -14,4 +14,4 @@ Every website, app or MCP server lives in its **own folder** here.
 Each project folder has a `package.json` with two shortcuts:
 
 - `npm run dev` previews it on your computer (**Terminal → Run Task… → ▶ Run a project locally**)
-- `npm run deploy` publishes it to Cloudflare (**Terminal → Run Task… → 🚀 Deploy a project**), or type `/deploy <folder>` in Claude
+- `npm run deploy` publishes it to Cloudflare (**Terminal → Run Task… → 🚀 Deploy a project**), or use the deploy skill in your AI: `/deploy <folder>` (Codex: `$deploy <folder>`)

@@ -3,8 +3,8 @@ import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import rehypeSlug from "rehype-slug";
-import { imageUrl, resolveLink, type Tutorial } from "./content";
-import { toggleCheck, useStore } from "./store";
+import { getAi, imageUrl, resolveLink, skillFor, type Tutorial } from "./content";
+import { setAi, toggleCheck, useStore } from "./store";
 
 /* ---------- small hast helpers ---------- */
 
@@ -32,7 +32,7 @@ function firstText(node: HastNode): HastNode | undefined {
   return undefined;
 }
 
-/** Blockquotes starting with 💬 are prompts to paste into Claude. Mark them and drop the emoji. */
+/** Blockquotes starting with 💬 are prompts to paste into the learner's AI assistant. Mark them and drop the emoji. */
 function rehypePrompts() {
   return (tree: HastNode) => {
     const visit = (node: HastNode) => {
@@ -47,6 +47,95 @@ function rehypePrompts() {
     };
     visit(tree);
   };
+}
+
+/** Give each task-list checkbox a stable key from its own item text (positions are lost after rehype-raw). */
+function rehypeTaskKeys() {
+  return (tree: HastNode) => {
+    const seen = new Map<string, number>();
+    const visit = (node: HastNode) => {
+      if (node.type === "element" && node.tagName === "li") {
+        const input = node.children?.find((c) => c.tagName === "input" && c.properties?.type === "checkbox");
+        if (input) {
+          const base = hastText(node).trim().toLowerCase().replace(/\s+/g, " ").slice(0, 80);
+          const n = seen.get(base) ?? 0;
+          seen.set(base, n + 1);
+          input.properties = { ...input.properties, dataTaskKey: n ? `${base}#${n}` : base };
+        }
+      }
+      node.children?.forEach(visit);
+    };
+    visit(tree);
+  };
+}
+
+/**
+ * `<details data-ai="chatgpt">` blocks are per-assistant instructions. On GitHub they are collapsible;
+ * here consecutive ones are grouped into one tab set that follows the reader's chosen assistant.
+ */
+function rehypeAiTabs() {
+  const isAi = (n: HastNode) => n.type === "element" && n.tagName === "details" && !!n.properties?.dataAi;
+  const isBlank = (n: HastNode) => n.type === "text" && !n.value?.trim();
+  return (tree: HastNode) => {
+    const visit = (node: HastNode) => {
+      const kids = node.children;
+      if (!kids) return;
+      const out: HastNode[] = [];
+      for (let i = 0; i < kids.length; i++) {
+        if (!isAi(kids[i])) {
+          out.push(kids[i]);
+          continue;
+        }
+        const group: HastNode[] = [];
+        let j = i;
+        while (j < kids.length && (isAi(kids[j]) || isBlank(kids[j]))) {
+          if (isAi(kids[j])) group.push(kids[j]);
+          j++;
+        }
+        out.push({
+          type: "element",
+          tagName: "div",
+          properties: { dataAiTabs: group.map((g) => String(g.properties?.dataAi)).join(" ") },
+          children: group,
+        });
+        i = j - 1;
+      }
+      node.children = out;
+      // Don't re-visit a wrapper we just made (that would wrap its tabs again, forever).
+      out.forEach((n) => (n.properties?.dataAiTabs ? n.children?.forEach(visit) : visit(n)));
+    };
+    visit(tree);
+  };
+}
+
+function AiTabs({ ids, children }: { ids: string[]; children: ReactNode }) {
+  const { ai } = useStore();
+  const panels = (Array.isArray(children) ? children : [children]).filter(Boolean);
+  const active = ids.includes(ai ?? "") ? ai! : ids[0];
+  return (
+    <div className="ai-tabs">
+      <div className="ai-tablist" role="tablist" aria-label="Choose your AI assistant">
+        {ids.map((id) => {
+          const a = getAi(id);
+          return (
+            <button
+              key={id}
+              role="tab"
+              type="button"
+              aria-selected={id === active}
+              className={id === active ? "is-active" : ""}
+              onClick={() => setAi(id)}
+            >
+              <span aria-hidden="true">{a?.mark}</span> {a?.short ?? id}
+            </button>
+          );
+        })}
+      </div>
+      <div role="tabpanel" className="ai-panel">
+        {panels[ids.indexOf(active)]}
+      </div>
+    </div>
+  );
 }
 
 /* ---------- interactive pieces ---------- */
@@ -85,10 +174,13 @@ const LANG_LABEL: Record<string, string> = {
 };
 
 function CodeBlock({ node }: { node?: HastNode }) {
+  const { ai } = useStore();
   const code = node?.children?.find((c) => c.tagName === "code");
   const className = (code?.properties?.className as string[] | undefined)?.join(" ") ?? "";
   const lang = /language-(\w+)/.exec(className)?.[1] ?? "";
-  const text = hastText(code).replace(/\n$/, "");
+  const raw = hastText(code).replace(/\n$/, "");
+  // Plain blocks hold things to type into the AI chat: show `$deploy` instead of `/deploy` for Codex.
+  const text = lang === "" ? raw.split("\n").map((l) => skillFor(l, ai)).join("\n") : raw;
   const isCommand = ["powershell", "sh", "bash", ""].includes(lang);
   return (
     <figure className={`code ${isCommand ? "is-command" : "is-source"}`}>
@@ -117,13 +209,15 @@ function sourceOf(node: HastNode | undefined, source: string) {
 }
 
 function Quote({ node, children, source }: { node?: HastNode; children?: ReactNode; source: string }) {
+  const { ai } = useStore();
+  const assistant = getAi(ai)?.short ?? "your AI";
   if (node?.properties?.dataPrompt) {
     const copyText = sourceOf(node, source) ?? hastText(node).trim();
     return (
       <div className="prompt">
         <div className="prompt-head">
           <span>
-            <span aria-hidden="true">💬</span> Paste this into Claude
+            <span aria-hidden="true">💬</span> Paste this into {assistant}
           </span>
           <CopyButton text={copyText} label="Copy prompt" />
         </div>
@@ -138,19 +232,26 @@ function Quote({ node, children, source }: { node?: HastNode; children?: ReactNo
 
 function Checkbox({ node, checkKey }: { node?: HastNode; checkKey: string }) {
   const { checks } = useStore();
-  const key = `${checkKey}:${node?.position?.start.line ?? 0}`;
+  const key = `${checkKey}:${String(node?.properties?.dataTaskKey ?? "")}`;
   return (
     <input
       type="checkbox"
       className="task"
       checked={!!checks[key]}
       onChange={() => toggleCheck(key)}
-      aria-label="Mark as done"
+      aria-label={`Done: ${String(node?.properties?.dataTaskKey ?? "").replace(/#\d+$/, "")}`}
     />
   );
 }
 
+/** Inline code. Skill names like `/deploy` become `$deploy` for Codex readers. */
+function InlineCode({ children }: { children?: ReactNode }) {
+  const { ai } = useStore();
+  return <code>{typeof children === "string" ? skillFor(children, ai) : children}</code>;
+}
+
 /* ---------- renderer ---------- */
+
 
 export function Markdown({ source, tutorial, checkKey }: { source: string; tutorial: Tutorial; checkKey: string }) {
   const components: Components = {
@@ -173,11 +274,27 @@ export function Markdown({ source, tutorial, checkKey }: { source: string; tutor
     img: ({ src = "", alt = "" }) => (
       <img className="diagram" src={imageUrl(String(src))} alt={alt} loading="lazy" />
     ),
+    code: ({ children }) => <InlineCode>{children}</InlineCode>,
     table: ({ children }) => (
       <div className="table-wrap">
         <table>{children}</table>
       </div>
     ),
+    div: ({ node, children, ...rest }) => {
+      const ids = (node as HastNode)?.properties?.dataAiTabs;
+      if (ids) return <AiTabs ids={String(ids).split(" ")}>{children}</AiTabs>;
+      return <div className={rest.className}>{children}</div>;
+    },
+    details: ({ node, children }) => {
+      if ((node as HastNode)?.properties?.dataAi) {
+        // Inside tabs: drop the <summary>, show the body directly.
+        const body = (Array.isArray(children) ? children : [children]).filter(
+          (c) => !(typeof c === "object" && c && "type" in c && c.type === "summary"),
+        );
+        return <div className="ai-body">{body}</div>;
+      }
+      return <details>{children}</details>;
+    },
     input: ({ node, type }) =>
       type === "checkbox" ? <Checkbox node={node as HastNode} checkKey={checkKey} /> : <input type={type} />,
   };
@@ -186,7 +303,7 @@ export function Markdown({ source, tutorial, checkKey }: { source: string; tutor
     <div className="md">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw, rehypeSlug, rehypePrompts]}
+        rehypePlugins={[rehypeRaw, rehypeSlug, rehypePrompts, rehypeTaskKeys, rehypeAiTabs]}
         components={components}
       >
         {source}

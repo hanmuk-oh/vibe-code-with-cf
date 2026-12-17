@@ -6,7 +6,7 @@ one-step-per-page course. **Live:** https://vibe-code-guide.hanmukoh.workers.dev
 You don't need this folder to do the course. It's only for whoever maintains the guide.
 
 - The content comes straight from `docs/*.md` and `docs/images/`. Edit those, not this folder.
-- Each `##` heading becomes one step. Quotes starting with `> 💬` become "Paste this into Claude" cards.
+- Each `##` heading becomes one step. Quotes starting with `> 💬` become "Paste this into your AI" cards.
 - Tutorial order, emoji and times: `src/content.ts` (`META`).
 - Progress and checkboxes are saved in the reader's browser (localStorage), nothing is sent anywhere.
 

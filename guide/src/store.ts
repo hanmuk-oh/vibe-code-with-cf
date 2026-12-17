@@ -5,6 +5,7 @@ type State = {
   done: Record<string, number[]>; // tutorial slug → finished step indexes
   checks: Record<string, boolean>; // checklist items ticked
   last?: string; // last visited route hash
+  ai?: string; // which AI assistant the reader uses (see AIS in content.ts)
 };
 
 const KEY = "vibe-code-guide:v1";
@@ -13,7 +14,14 @@ const listeners = new Set<() => void>();
 function load(): State {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return { done: {}, checks: {}, ...JSON.parse(raw) };
+    const saved = raw ? JSON.parse(raw) : null;
+    if (saved && typeof saved === "object") {
+      return {
+        ...saved,
+        done: saved.done && typeof saved.done === "object" ? saved.done : {},
+        checks: saved.checks && typeof saved.checks === "object" ? saved.checks : {},
+      };
+    }
   } catch {
     /* private mode or corrupted: start fresh */
   }
@@ -32,14 +40,24 @@ function update(fn: (s: State) => State) {
   listeners.forEach((l) => l());
 }
 
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  return () => {
+    listeners.delete(cb);
+  };
+}
+
+// Keep several open tabs in step: another tab saved progress → reload it here.
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (e) => {
+    if (e.key !== KEY) return;
+    state = load();
+    listeners.forEach((l) => l());
+  });
+}
+
 export function useStore() {
-  return useSyncExternalStore(
-    (cb) => {
-      listeners.add(cb);
-      return () => listeners.delete(cb);
-    },
-    () => state,
-  );
+  return useSyncExternalStore(subscribe, () => state);
 }
 
 export function markDone(slug: string, step: number) {
@@ -59,6 +77,10 @@ export function setLast(hash: string) {
   update((s) => ({ ...s, last: hash }));
 }
 
+export function setAi(ai: string) {
+  update((s) => ({ ...s, ai }));
+}
+
 export function resetProgress() {
-  update(() => ({ done: {}, checks: {} }));
+  update((s) => ({ done: {}, checks: {}, ai: s.ai }));
 }

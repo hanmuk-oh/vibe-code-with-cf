@@ -14,10 +14,31 @@ projects/04-tunnel/*.json
 !projects/04-tunnel/*.example.json
 
 projects/04-tunnel/docker-compose.yml
+projects/07-home-api/.home-api-key
+projects/07-home-api/data/
 
-# Claude: ship only the course's slash commands, not personal skills/hooks/settings
+# AI tools: ship only the course's shared skills and settings, not personal ones
 .claude/*
-!.claude/commands/
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/add-oauth/
+!.claude/skills/backup-to-github/
+!.claude/skills/check-setup/
+!.claude/skills/cloudflare-docs/
+!.claude/skills/deploy/
+!.claude/skills/explain-project/
+!.claude/skills/fix-error/
+!.claude/skills/make-it-look-good/
+!.claude/skills/new-app/
+!.claude/skills/new-mcp/
+!.claude/skills/new-website/
+!.claude/skills/safety-check/
+!.claude/skills/save-checkpoint/
+!.claude/skills/undo/
+.codex/*
+!.codex/config.toml
+.grok/*
+!.grok/skills/
 
 # local editor / OS noise
 .DS_Store

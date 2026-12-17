@@ -1,0 +1,4 @@
+# Codex (ChatGPT) project settings. Codex uses them once you trust this folder.
+# Lets Codex read Cloudflare's live documentation instead of guessing.
+[mcp_servers.cloudflare-docs]
+url = "https://docs.mcp.cloudflare.com/mcp"

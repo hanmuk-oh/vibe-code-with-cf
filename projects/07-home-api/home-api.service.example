@@ -1,0 +1,18 @@
+# Linux / VPS: run the home API automatically at boot (systemd).
+# 1. Copy this folder to /opt/home-api and run:  cd /opt/home-api && node make-key.mjs
+# 2. sudo cp home-api.service.example /etc/systemd/system/home-api.service
+# 3. sudo systemctl enable --now home-api
+# 4. Check: systemctl status home-api
+[Unit]
+Description=Home API for the Vibe Code with Cloudflare course
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/home-api
+ExecStart=/usr/bin/node server.mjs
+Restart=on-failure
+User=nobody
+# The key is read from /opt/home-api/.home-api-key (make it readable by this user only)
+
+[Install]
+WantedBy=multi-user.target
