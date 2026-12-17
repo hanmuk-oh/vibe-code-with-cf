@@ -222,7 +222,7 @@ Everything happens **inside VS Code**: reading the guides, talking to Claude, ru
 
 1. Open **VS Code**.
 2. Press **Ctrl+Shift+P**, type **Git: Clone**, and press Enter.
-3. Paste the course URL: `https://github.com/<OWNER>/vibe-code-with-cf.git` → choose your
+3. Paste the course URL: `https://github.com/hanmuk-oh/vibe-code-with-cf.git` → choose your
    **Documents** folder → click **Open** when asked.
    *(No Git? On the GitHub page click **Code → Download ZIP**, unzip it, then in VS Code use **File → Open Folder…**.)*
 4. If VS Code asks **"Do you trust the authors?"**, click **Yes, I trust the authors**.
@@ -230,6 +230,9 @@ Everything happens **inside VS Code**: reading the guides, talking to Claude, ru
    extension.
 
 **What's in the folder** (left sidebar):
+
+![VS Code for this course: ① your files on the left, ② the guide in the middle, ③ the terminal at the bottom, ④ the Claude chat on the right](images/vscode-layout.svg)
+
 
 | Folder / file | What it is |
 |---------------|------------|

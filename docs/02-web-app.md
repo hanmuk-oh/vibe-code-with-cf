@@ -7,13 +7,9 @@ It has a real frontend, a JSON API, and a SQL database, all in **one Worker**.
 **Time:** 1–2 hours. **Difference from tutorial 1:** a website only *shows* files. An *app* also
 **runs code** and **remembers things** (in a database).
 
-```
-Browser ──► Worker ──┬── /            → static files (public/)
-                     ├── GET  /api/messages → read from the database (D1)
-                     └── POST /api/messages → save into the database (D1)
-```
+![The browser talks to one Worker, which serves the page and an API that reads and saves messages in a D1 database](images/web-app.svg)
 
-> 🧑‍🏫 **How to use this tutorial:** paste the **quoted prompts** into Claude, one at a time. The
+> 🧑‍🏫 **How to use this tutorial:** paste the **💬 prompts** into Claude, one at a time. The
 > code blocks show *roughly what Claude should produce*. You don't have to type them, but skim them
 > so you know what's going on. Any command you can run yourself, you can also ask Claude to run.
 
@@ -21,7 +17,7 @@ Browser ──► Worker ──┬── /            → static files (public/)
 
 Ask Claude:
 
-> Create a new Worker project with `cf init projects/02-guestbook` (use npm), then tell me how to run it.
+> 💬 Create a new Worker project with `cf init projects/02-guestbook` (use npm), then tell me how to run it.
 
 Or in the terminal (**Terminal → New Terminal**):
 
@@ -58,7 +54,7 @@ It prints some JSON. Find the line `"uuid": "…"`. That long ID is your databas
 
 Now vibe it. Prompt the agent:
 
-> In projects/02-guestbook, add a D1 binding named DB for the database "guestbook" with id <PASTE-UUID>
+> 💬 In projects/02-guestbook, add a D1 binding named DB for the database "guestbook" with id <PASTE-UUID>
 > in cloudflare.config.ts. Check the cloudflare-docs MCP for the exact `bindings.d1()` syntax.
 > Then create a D1 migration that makes a `messages` table
 > (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, body TEXT NOT NULL,
@@ -96,7 +92,7 @@ A **migration** is a small file that describes a change to the database's struct
 
 ## Step 3: Build the API
 
-> Write the Worker in src/index.ts:
+> 💬 Write the Worker in src/index.ts:
 > - GET /api/messages returns the latest 50 messages as JSON, newest first
 > - POST /api/messages accepts JSON {name, body}, validates (name 1–40 chars, body 1–500 chars,
 >   trimmed), inserts with a prepared statement, returns 201 with the new row
@@ -155,7 +151,7 @@ curl localhost:5173/api/messages
 
 ## Step 4: Build the frontend
 
-> Create public/index.html (+ a small CSS and JS file) for the guestbook: a form with name +
+> 💬 Create public/index.html (+ a small CSS and JS file) for the guestbook: a form with name +
 > message, and the list of messages below it. Use fetch() against /api/messages, no frameworks.
 > Show "x minutes ago" times, disable the button while posting, show validation errors inline,
 > and escape user content (use textContent, never innerHTML with user data).
@@ -166,13 +162,13 @@ Open http://localhost:5173, post a few messages, refresh, and they persist (loca
 
 Pick a few of these, one prompt each:
 
-> Add a test in test/index.test.ts that POSTs a message and then GETs it back. Run npm test.
+> 💬 Add a test in test/index.test.ts that POSTs a message and then GETs it back. Run npm test.
 
-> Add basic spam protection: reject bodies containing more than 2 links, and limit each IP
+> 💬 Add basic spam protection: reject bodies containing more than 2 links, and limit each IP
 > (CF-Connecting-IP header) to 5 posts per minute using a D1 table. Check docs for a better
 > Cloudflare-native option (Rate Limiting binding / Turnstile) and tell me the trade-offs first.
 
-> Run `npm run check` and fix all lint and type errors.
+> 💬 Run `npm run check` and fix all lint and type errors.
 
 ## Step 6: Deploy
 

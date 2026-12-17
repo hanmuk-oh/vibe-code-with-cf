@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">The vibe coding loop: describe, build, look, check, publish, then repeat</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B8AFA3"/></marker>
+  </defs>
+  <rect width="880" height="250" rx="20" fill="#FBF8F3"/>
+  <g text-anchor="middle">
+    <g transform="translate(40 40)">
+      <rect width="136" height="116" rx="16" fill="#fff" stroke="#E6DED3" stroke-width="2"/>
+      <text x="68" y="44" font-size="30">💬</text>
+      <text x="68" y="76" font-size="17" font-weight="700" fill="#1F1D1A">Describe</text>
+      <text x="68" y="98" font-size="13" fill="#6B655C">tell Claude</text>
+    </g>
+    <g transform="translate(206 40)">
+      <rect width="136" height="116" rx="16" fill="#fff" stroke="#E6DED3" stroke-width="2"/>
+      <text x="68" y="44" font-size="30">🛠️</text>
+      <text x="68" y="76" font-size="17" font-weight="700" fill="#1F1D1A">Build</text>
+      <text x="68" y="98" font-size="13" fill="#6B655C">Claude writes code</text>
+    </g>
+    <g transform="translate(372 40)">
+      <rect width="136" height="116" rx="16" fill="#fff" stroke="#E6DED3" stroke-width="2"/>
+      <text x="68" y="44" font-size="30">👀</text>
+      <text x="68" y="76" font-size="17" font-weight="700" fill="#1F1D1A">Look</text>
+      <text x="68" y="98" font-size="13" fill="#6B655C">preview it</text>
+    </g>
+    <g transform="translate(538 40)">
+      <rect width="136" height="116" rx="16" fill="#fff" stroke="#E6DED3" stroke-width="2"/>
+      <text x="68" y="44" font-size="30">✅</text>
+      <text x="68" y="76" font-size="17" font-weight="700" fill="#1F1D1A">Check</text>
+      <text x="68" y="98" font-size="13" fill="#6B655C">fix what's off</text>
+    </g>
+    <g transform="translate(704 40)">
+      <rect width="136" height="116" rx="16" fill="#F38020"/>
+      <text x="68" y="44" font-size="30">🚀</text>
+      <text x="68" y="76" font-size="17" font-weight="700" fill="#fff">Publish</text>
+      <text x="68" y="98" font-size="13" fill="#FFF1E5">/deploy</text>
+    </g>
+  </g>
+  <g stroke="#B8AFA3" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M178 98H202"/><path d="M344 98H368"/><path d="M510 98H534"/><path d="M676 98H700"/>
+    <path d="M606 158V196Q606 210 592 210H122Q108 210 108 196V162"/>
+  </g>
+  <rect x="268" y="198" width="270" height="26" rx="13" fill="#FBF8F3"/>
+  <text x="403" y="216" text-anchor="middle" font-size="14" fill="#6B655C">one small change at a time, repeat</text>
+</svg>

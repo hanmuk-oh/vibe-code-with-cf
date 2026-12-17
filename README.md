@@ -6,9 +6,21 @@ code, and you check the result and publish it.
 
 ✅ Works on **Windows** (Mac/Linux too) · ✅ Free Cloudflare plan · ✅ No coding experience needed
 
+<p align="center">
+  <a href="https://vibe-code-guide.hanmukoh.workers.dev"><img alt="Open the step-by-step guide" src="https://img.shields.io/badge/%E2%96%B6%20Open%20the%20step--by--step%20guide-F38020?style=for-the-badge&labelColor=1F1D1A"></a>
+</p>
+
+<p align="center"><b><a href="https://vibe-code-guide.hanmukoh.workers.dev">vibe-code-guide.hanmukoh.workers.dev</a></b><br>
+One small step per page, copy buttons, pictures, and a checklist that remembers your progress.</p>
+
+[![How vibe coding works: describe, build, look, check, publish](docs/images/loop.svg)](https://vibe-code-guide.hanmukoh.workers.dev)
+
 > Last checked against Cloudflare docs: **2026-12-18**. Uses Cloudflare's new **`cf` CLI** (1.0).
 
 ## 🚀 Start here
+
+**Easiest:** open the **[step-by-step guide](https://vibe-code-guide.hanmukoh.workers.dev)** and click *Start the course*.
+It's the same content as the `docs/` folder, just easier to follow. Prefer plain text? The Markdown files below work too.
 
 1. Follow **[0 · Prerequisites & setup](docs/00-setup.md)**. It installs everything (Cloudflare
    account, Node.js, Git, VS Code, Claude Code, `cf`, Wrangler, `cloudflared`). About 30–45 min, once.
@@ -18,7 +30,9 @@ code, and you check the result and publish it.
 
 ## 📚 The course
 
-| # | Tutorial | You will end up with | Time |
+[![Course map: setup, website, web app, MCP server, login, home tunnel, your own idea](docs/images/course-map.svg)](https://vibe-code-guide.hanmukoh.workers.dev)
+
+| # | Tutorial (Markdown) | You will end up with | Time |
 |---|----------|----------------------|------|
 | 0 | [Prerequisites & setup](docs/00-setup.md) | A ready computer | 30–45 min |
 | 1 | [Build a website & put it online](docs/01-static-website.md) | Your site at `yourname.workers.dev` (+ your own domain) | 30 min |
@@ -44,13 +58,11 @@ Without Claude: **Terminal → Run Task…** → *Run a project locally*, *Deplo
 
 ## 🔁 How vibe coding works
 
-```
- ┌─► 1. DESCRIBE  — tell Claude what you want, in plain words
- │   2. BUILD     — Claude writes or changes the code
- │   3. LOOK      — preview it on your computer
- │   4. CHECK     — something wrong? say so, or paste the error / a screenshot
- └── 5. PUBLISH   — /deploy, and it's live
-```
+1. **Describe**: tell Claude what you want, in plain words.
+2. **Build**: Claude writes or changes the code.
+3. **Look**: preview it on your computer.
+4. **Check**: something wrong? Say so, or paste the error or a screenshot.
+5. **Publish**: type `/deploy`, and it's live. Then repeat.
 
 Five rules (Claude follows them too; see [CLAUDE.md](CLAUDE.md)):
 
@@ -69,7 +81,8 @@ Five rules (Claude follows them too; see [CLAUDE.md](CLAUDE.md)):
 ├── .mcp.json            ← connects Claude to Cloudflare's live documentation
 ├── .claude/commands/    ← the /shortcuts above
 ├── .vscode/             ← VS Code settings, extensions & one-click tasks
-├── docs/                ← the tutorials
+├── docs/                ← the tutorials (Markdown) + images/
+├── guide/               ← the step-by-step guide website (built from docs/)
 └── projects/            ← tutorial projects AND your own projects
     ├── 01-website/      ← ready-made starter website
     └── 04-tunnel/       ← example tunnel configs

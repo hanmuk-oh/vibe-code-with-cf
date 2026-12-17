@@ -9,6 +9,8 @@
 > their docs say new sites should use **Workers** (with "static assets") instead. It's free for
 > websites, works the same way, and can grow into an app later (tutorial 2). Old YouTube videos still show Pages.
 
+![How publishing works: your computer uploads the public folder, Cloudflare copies it worldwide, visitors load it from nearby](images/website-deploy.svg)
+
 ## Step 1: Look at the starter website
 
 In VS Code's left sidebar, open `projects/01-website/public/index.html`. That's the whole website:
@@ -44,15 +46,15 @@ Leave it running. When files change, refresh the browser.
 
 Open the Claude panel and send these **one at a time**. Refresh the browser after each one.
 
-> In projects/01-website/public, personalise the homepage for me: my name is ___, I work as ___,
+> 💬 In projects/01-website/public, personalise the homepage for me: my name is ___, I work as ___,
 > and I'm into ___. Keep it a single page, no frameworks.
 
-> Add a "Projects" section with 3 cards. Each card has a title, one line, and a link.
+> 💬 Add a "Projects" section with 3 cards. Each card has a title, one line, and a link.
 > It must look good on a phone.
 
-> Add a dark/light mode button that remembers my choice.
+> 💬 Add a dark/light mode button that remembers my choice.
 
-> Check the page for accessibility (color contrast, image descriptions, keyboard use) and fix problems.
+> 💬 Check the page for accessibility (color contrast, image descriptions, keyboard use) and fix problems.
 
 💡 **Tips**
 - Don't like something? Say so plainly: *"the title is too big"*, *"use warmer colors"*.

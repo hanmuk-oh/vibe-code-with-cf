@@ -49,3 +49,10 @@ This is a learning repo for building on Cloudflare by vibe coding.
 - TypeScript, no framework unless asked. Prefer the platform (fetch, Request/Response, D1 SQL) over libraries.
 - Secrets go in `.dev.vars` locally and `cf workers secrets` in production. Never commit them, never hard-code them.
 - Do not run `cf deploy` or create DNS records / tunnels on your own. Ask the human first, since these change live infrastructure.
+
+## The guide website (`guide/`)
+
+`guide/` is a Vite + React site that renders `docs/*.md` as a step-by-step course
+(live at https://vibe-code-guide.hanmukoh.workers.dev). It is maintainer-only: learners never need it.
+Edit tutorial text in `docs/`, not in `guide/`. Keep the `> 💬` prefix on prompts for Claude and
+one `##` heading per step. Don't deploy it unless the maintainer asks.

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">OAuth like a hotel key card in five steps: 1 the AI app knocks and the MCP server is locked, 2 it is sent to reception (your login Worker), 3 you prove who you are with GitHub, 4 you click Allow and the app gets a key card token, 5 the app uses the card and gets in</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B8AFA3"/></marker></defs>
+  <rect width="900" height="300" rx="20" fill="#FBF8F3"/>
+  <text x="36" y="44" font-size="20" font-weight="800" fill="#1F1D1A">OAuth = a hotel key card</text>
+  <text x="36" y="66" font-size="14" fill="#6B655C">Only people you allow ever get a card.</text>
+  <g text-anchor="middle">
+    <g transform="translate(36 92)">
+      <rect width="150" height="176" rx="16" fill="#fff" stroke="#E6DED3" stroke-width="2"/>
+      <circle cx="26" cy="26" r="14" fill="#1F1D1A"/><text x="26" y="31" font-size="14" font-weight="700" fill="#fff">1</text>
+      <text x="75" y="88" font-size="34">🤖🚪</text>
+      <text x="75" y="126" font-size="14" font-weight="700" fill="#1F1D1A">AI app knocks</text>
+      <text x="75" y="146" font-size="13" fill="#6B655C">door is locked</text>
+    </g>
+    <g transform="translate(208 92)">
+      <rect width="150" height="176" rx="16" fill="#fff" stroke="#E6DED3" stroke-width="2"/>
+      <circle cx="26" cy="26" r="14" fill="#1F1D1A"/><text x="26" y="31" font-size="14" font-weight="700" fill="#fff">2</text>
+      <text x="75" y="88" font-size="34">🛎️</text>
+      <text x="75" y="126" font-size="14" font-weight="700" fill="#1F1D1A">Sent to reception</text>
+      <text x="75" y="146" font-size="13" fill="#6B655C">your login Worker</text>
+    </g>
+    <g transform="translate(380 92)">
+      <rect width="150" height="176" rx="16" fill="#fff" stroke="#E6DED3" stroke-width="2"/>
+      <circle cx="26" cy="26" r="14" fill="#1F1D1A"/><text x="26" y="31" font-size="14" font-weight="700" fill="#fff">3</text>
+      <text x="75" y="88" font-size="34">🪪</text>
+      <text x="75" y="126" font-size="14" font-weight="700" fill="#1F1D1A">You show ID</text>
+      <text x="75" y="146" font-size="13" fill="#6B655C">sign in with GitHub</text>
+    </g>
+    <g transform="translate(552 92)">
+      <rect width="150" height="176" rx="16" fill="#fff" stroke="#0E7C86" stroke-width="2.5"/>
+      <circle cx="26" cy="26" r="14" fill="#0E7C86"/><text x="26" y="31" font-size="14" font-weight="700" fill="#fff">4</text>
+      <text x="75" y="88" font-size="34">✅🎟️</text>
+      <text x="75" y="126" font-size="14" font-weight="700" fill="#1F1D1A">You click Allow</text>
+      <text x="75" y="146" font-size="13" fill="#6B655C">app gets a key card</text>
+    </g>
+    <g transform="translate(724 92)">
+      <rect width="140" height="176" rx="16" fill="#F38020"/>
+      <circle cx="26" cy="26" r="14" fill="#fff"/><text x="26" y="31" font-size="14" font-weight="700" fill="#F38020">5</text>
+      <text x="70" y="88" font-size="34">🔓🛠️</text>
+      <text x="70" y="126" font-size="14" font-weight="700" fill="#fff">Door opens</text>
+      <text x="70" y="146" font-size="13" fill="#FFF1E5">tools know it's you</text>
+    </g>
+  </g>
+  <g stroke="#B8AFA3" stroke-width="2.5" marker-end="url(#a)">
+    <path d="M188 180H204"/><path d="M360 180H376"/><path d="M532 180H548"/><path d="M704 180H720"/>
+  </g>
+</svg>

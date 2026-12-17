@@ -6,10 +6,7 @@ and with a **login screen** in front of it.
 **You learn:** Cloudflare Tunnel (`cloudflared`), quick tunnels, named tunnels, ingress rules,
 Cloudflare Access (Zero Trust), SSH over a tunnel.
 
-```
-Visitor ──HTTPS──► Cloudflare edge ──(Access login)──► tunnel ◄──outbound only── cloudflared ──► http://localhost:8123
-                                                                                 (on your home box)
-```
+![You reach Cloudflare, log in with Access, and traffic goes through a tunnel that cloudflared opened from home. No open router ports](images/tunnel.svg)
 
 `cloudflared` makes **outbound** connections to Cloudflare, so nothing listens on your public IP.
 
@@ -184,7 +181,7 @@ This part is for the curious. Part B is simpler and recommended.
 
 Use the agent for this, e.g.:
 
-> Using projects/04-tunnel/config.example.yml as a template, write my ~/.cloudflared/config.yml for
+> 💬 Using projects/04-tunnel/config.example.yml as a template, write my ~/.cloudflared/config.yml for
 > these services: <list>. Include a catch-all 404. Explain each ingress rule. Don't run anything.
 
 ---

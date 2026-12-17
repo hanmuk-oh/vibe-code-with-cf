@@ -12,9 +12,7 @@ The **Model Context Protocol** is a standard way to give an AI app **tools** (fu
 (`https://…/mcp`) that speaks the protocol over **Streamable HTTP**. A Worker fits this well: it's
 global, cheap, scales to zero, and can use your D1 / KV / R2 directly.
 
-```
-Claude ──HTTP──► https://my-mcp.<you>.workers.dev/mcp ──► your tool code ──► D1 / APIs
-```
+![AI apps call your MCP server at /mcp, which runs your tools](images/mcp.svg)
 
 > Current recommended API (Dec 2026): **`createMcpHandler`** from `agents/mcp/server`, which is stateless and
 > needs no Durable Object. Older tutorials use `McpAgent`. That class is now **deprecated**, so ignore those.
@@ -22,13 +20,13 @@ Claude ──HTTP──► https://my-mcp.<you>.workers.dev/mcp ──► your t
 **Why you'd want this:** Claude can already chat. With your own MCP server, it can also *do things
 for you*: look up your data, call a service, use your home tools. You decide exactly which.
 
-> 🧑‍🏫 As in tutorial 2: paste the quoted prompts into Claude, and the code blocks show what to expect.
+> 🧑‍🏫 As in tutorial 2: paste the 💬 prompts into Claude, and the code blocks show what to expect.
 
 ## Step 1: Create the project
 
 Ask Claude:
 
-> Create projects/03-mcp-server with `cf init` (npm), then install agents, @modelcontextprotocol/server and zod in it.
+> 💬 Create projects/03-mcp-server with `cf init` (npm), then install agents, @modelcontextprotocol/server and zod in it.
 
 Or in the terminal:
 
@@ -45,7 +43,7 @@ npm i agents @modelcontextprotocol/server zod
 
 Prompt the agent:
 
-> In projects/03-mcp-server, turn src/index.ts into a stateless remote MCP server using
+> 💬 In projects/03-mcp-server, turn src/index.ts into a stateless remote MCP server using
 > createMcpHandler from "agents/mcp/server" and McpServer from "@modelcontextprotocol/server",
 > served at /mcp. Look up the current API in the cloudflare-docs MCP first.
 > Add one tool `roll_dice` with input {sides: int 2–100, count: int 1–10} that returns the rolls and the total.
@@ -116,16 +114,16 @@ In the Inspector: Transport **Streamable HTTP** → URL `http://localhost:5173/m
 
 The fun part. Some ideas, one prompt each:
 
-> Add a tool `guestbook_latest` that returns the latest N guestbook messages. Bind this Worker to the
+> 💬 Add a tool `guestbook_latest` that returns the latest N guestbook messages. Bind this Worker to the
 > SAME D1 database as projects/02-guestbook (binding DB, same id) and query it read-only.
 
-> Add a tool `fetch_page_title` that takes a URL, fetches it, and returns the <title>. Reject
+> 💬 Add a tool `fetch_page_title` that takes a URL, fetches it, and returns the <title>. Reject
 > non-http(s) URLs and anything on private IP ranges. Time out after 5 seconds.
 
-> Add a tool `world_clock` that takes a list of IANA time zones and returns the current time in each,
+> 💬 Add a tool `world_clock` that takes a list of IANA time zones and returns the current time in each,
 > using Intl.DateTimeFormat (no external APIs).
 
-> Add an MCP *resource* `about://me` that returns a short markdown bio, and a *prompt*
+> 💬 Add an MCP *resource* `about://me` that returns a short markdown bio, and a *prompt*
 > `summarize_guestbook`. Check docs for registerResource / registerPrompt.
 
 Retest in the Inspector after each one.

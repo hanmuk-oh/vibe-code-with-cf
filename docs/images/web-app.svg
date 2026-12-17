@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">The browser talks to one Worker. The Worker serves the page files and an API that reads and saves messages in a D1 database</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B655C"/></marker></defs>
+  <rect width="880" height="300" rx="20" fill="#FBF8F3"/>
+  <g transform="translate(36 90)">
+    <rect width="150" height="120" rx="16" fill="#fff" stroke="#E6DED3" stroke-width="2"/>
+    <text x="75" y="54" text-anchor="middle" font-size="36">🧑‍💻</text>
+    <text x="75" y="90" text-anchor="middle" font-size="16" font-weight="700" fill="#1F1D1A">Browser</text>
+  </g>
+  <path d="M190 150H246" stroke="#6B655C" stroke-width="2.5" marker-end="url(#a)"/>
+  <g transform="translate(252 28)">
+    <rect width="360" height="244" rx="18" fill="#fff" stroke="#F38020" stroke-width="3"/>
+    <text x="22" y="38" font-size="18" font-weight="800" fill="#1F1D1A">⚙️ Your Worker</text>
+    <text x="22" y="60" font-size="13" fill="#6B655C">one small program on Cloudflare</text>
+    <g font-size="14">
+      <rect x="22" y="80" width="316" height="44" rx="10" fill="#FDE8D6"/>
+      <text x="36" y="107" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#1F1D1A">/</text>
+      <text x="140" y="107" fill="#1F1D1A">→ the page (public/)</text>
+      <rect x="22" y="134" width="316" height="44" rx="10" fill="#DDF1F2"/>
+      <text x="36" y="161" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#1F1D1A">GET /api/…</text>
+      <text x="140" y="161" fill="#1F1D1A">→ read messages</text>
+      <rect x="22" y="188" width="316" height="44" rx="10" fill="#DDF1F2"/>
+      <text x="36" y="215" font-family="ui-monospace, Consolas, monospace" font-weight="700" fill="#1F1D1A">POST /api/…</text>
+      <text x="140" y="215" fill="#1F1D1A">→ save a message</text>
+    </g>
+  </g>
+  <path d="M616 184H682" stroke="#6B655C" stroke-width="2.5" marker-end="url(#a)"/>
+  <path d="M682 204H616" stroke="#6B655C" stroke-width="2.5" marker-end="url(#a)"/>
+  <g transform="translate(690 120)">
+    <ellipse cx="78" cy="20" rx="72" ry="18" fill="#0E7C86"/>
+    <path d="M6 20V112C6 122 38 130 78 130S150 122 150 112V20" fill="#0E7C86"/>
+    <ellipse cx="78" cy="20" rx="72" ry="18" fill="#3BA3AC"/>
+    <text x="78" y="76" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">D1</text>
+    <text x="78" y="98" text-anchor="middle" font-size="13" fill="#E6F6F7">database</text>
+  </g>
+  <text x="768" y="102" text-anchor="middle" font-size="13" fill="#6B655C">remembers things</text>
+</svg>

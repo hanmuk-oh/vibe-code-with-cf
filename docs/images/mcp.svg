@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">AI apps such as Claude, ChatGPT and Grok call your MCP server at a /mcp web address. The server runs your tools, which can use your data and other services</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B655C"/></marker></defs>
+  <rect width="880" height="300" rx="20" fill="#FBF8F3"/>
+  <text x="40" y="44" font-size="15" font-weight="700" fill="#6B655C">AI APPS</text>
+  <g font-size="16" font-weight="700" fill="#1F1D1A">
+    <rect x="36" y="64" width="180" height="52" rx="12" fill="#fff" stroke="#E6DED3" stroke-width="2"/><text x="56" y="96">✳️ Claude</text>
+    <rect x="36" y="128" width="180" height="52" rx="12" fill="#fff" stroke="#E6DED3" stroke-width="2"/><text x="56" y="160">💠 ChatGPT</text>
+    <rect x="36" y="192" width="180" height="52" rx="12" fill="#fff" stroke="#E6DED3" stroke-width="2"/><text x="56" y="224">✖️ Grok, others</text>
+  </g>
+  <g stroke="#6B655C" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M220 90Q260 90 282 140"/><path d="M220 154H284"/><path d="M220 218Q260 218 282 168"/>
+  </g>
+  <g transform="translate(292 58)">
+    <rect width="270" height="192" rx="18" fill="#F38020"/>
+    <text x="135" y="40" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">🤖 Your MCP server</text>
+    <text x="135" y="62" text-anchor="middle" font-size="13" fill="#FFF1E5">a Worker on Cloudflare</text>
+    <rect x="30" y="84" width="210" height="40" rx="10" fill="#fff"/>
+    <text x="135" y="110" text-anchor="middle" font-size="14" font-family="ui-monospace, Consolas, monospace" fill="#1F1D1A">https://…/mcp</text>
+    <text x="135" y="158" text-anchor="middle" font-size="14" fill="#fff">lists tools · runs them</text>
+  </g>
+  <path d="M566 154H624" stroke="#6B655C" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="664" y="44" font-size="15" font-weight="700" fill="#6B655C">YOUR TOOLS</text>
+  <g font-size="14" fill="#1F1D1A">
+    <rect x="632" y="64" width="212" height="44" rx="10" fill="#fff" stroke="#E6DED3" stroke-width="2"/><text x="650" y="91">🎲 roll_dice</text>
+    <rect x="632" y="118" width="212" height="44" rx="10" fill="#fff" stroke="#E6DED3" stroke-width="2"/><text x="650" y="145">📝 guestbook_latest → D1</text>
+    <rect x="632" y="172" width="212" height="44" rx="10" fill="#fff" stroke="#E6DED3" stroke-width="2"/><text x="650" y="199">🕒 world_clock</text>
+    <text x="650" y="244" fill="#6B655C">…anything you can describe</text>
+  </g>
+</svg>

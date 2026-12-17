@@ -25,16 +25,7 @@ Think of a **hotel key card**:
 
 You build two small Workers:
 
-```
-                 ┌──────────────── 1. call /mcp, no token → 401 "go to the login server"
-AI app ──────────┤
-(Claude, ChatGPT,├──► my-auth Worker (the "reception")
- Grok, …)        │      • /authorize → consent page → "Sign in with GitHub" → /callback
-                 │      • checks the allowlist → issues a token (stored in KV)
-                 │
-                 └──► MCP Worker (your tools)  ── checks every token with my-auth
-                        • /mcp + valid token → runs tools, knows who you are
-```
+![OAuth as a hotel key card, in five steps](images/oauth.svg)
 
 | Piece | Cloudflare term | What it does |
 |-------|-----------------|--------------|
@@ -105,7 +96,7 @@ This is how your login server asks GitHub *"who is this person?"*.
 
 Ask Claude:
 
-> Create a new project with `cf init projects/03b-auth-server` (npm), Worker name `my-auth`.
+> 💬 Create a new project with `cf init projects/03b-auth-server` (npm), Worker name `my-auth`.
 > Install @cloudflare/workers-oauth-provider@latest and hono.
 > Build an OAuth **authorization server** for my MCP server following Cloudflare's current docs
 > (use the cloudflare-docs MCP: "MCP Authorization" and "Securing MCP servers"):
@@ -148,7 +139,7 @@ const { redirectTo } = await oauth.completeAuthorization({ request: original, us
 
 Ask Claude:
 
-> In projects/03-mcp-server, make the server an OAuth **resource server** following Cloudflare's
+> 💬 In projects/03-mcp-server, make the server an OAuth **resource server** following Cloudflare's
 > "MCP Authorization" docs:
 > - add a Service Binding `AUTH_SERVER` to the Worker `my-auth`, entrypoint `AuthServer`, in cloudflare.config.ts
 > - add var MCP_SERVER_URL and AUTH_SERVER_URL (= ISSUER)
@@ -249,7 +240,7 @@ Ask each app: *"Use my-tools whoami"*. It should answer with your GitHub usernam
 Some apps and APIs (e.g. xAI's API "remote MCP" tool) send a fixed **bearer token** header instead
 of doing a login flow. You can offer a *second* door that accepts a long random key:
 
-> In projects/03-mcp-server, add a separate route `/mcp-key` that only accepts
+> 💬 In projects/03-mcp-server, add a separate route `/mcp-key` that only accepts
 > `Authorization: Bearer <MCP_API_KEY>` (secret from `cf workers secrets`, compared in constant time).
 > On success, call createMcpHandler with `{ route: "/mcp-key", authContext: { props: { login: "api-key" } } }`.
 > Read-only tools only on this route. Generate a strong key for me and tell me how to store it.

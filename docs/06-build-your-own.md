@@ -65,7 +65,7 @@ You get a `https://<name>.<you>.workers.dev` link to share.
 If you got this course by cloning someone else's repo, your changes are only on your computer.
 To back them up, ask Claude:
 
-> Create a new private GitHub repo called my-cloudflare-projects under my account and push this folder
+> 💬 Create a new private GitHub repo called my-cloudflare-projects under my account and push this folder
 > to it. I'm on Windows; use the gh CLI and walk me through the login if needed.
 
 ## Golden rules
