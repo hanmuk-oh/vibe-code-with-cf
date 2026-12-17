@@ -138,7 +138,12 @@ export function getTutorial(slug: string) {
 
 /** "Step 4: Publish it 🚀" → "Publish it 🚀" (the guide shows its own step numbers). */
 export function cleanStepTitle(title: string) {
-  return title.replace(/^Step\s+\d+[A-Z]?\s*[:·-]\s*/i, "").replace(/[`*]/g, "");
+  return title
+    .replace(/^Step\s+\d+[A-Z]?\s*[:·-]\s*/i, "")
+    .replace(/[`*]/g, "")
+    .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
 }
 
 export function imageUrl(src: string) {
@@ -177,4 +182,41 @@ export function resolveLink(href: string, tutorial: Tutorial): ResolvedLink {
   const path = url.pathname.replace(/^\//, "");
   const isFolder = !/\.[a-z0-9]+$/i.test(path);
   return { kind: "external", href: `${REPO_URL}/${isFolder ? "tree" : "blob"}/main/${path}${url.hash}` };
+}
+
+/** The `> 💬` prompts of one step, in document order, as Markdown (without the `>` and the emoji). */
+export function promptsOf(body: string): string[] {
+  const out: string[] = [];
+  let inFence = false;
+  let current: string[] | null = null;
+  for (const line of body.split("\n")) {
+    if (/^\s*```/.test(line) && !current) inFence = !inFence;
+    if (inFence) continue;
+    const quoted = /^\s*>\s?(.*)$/.exec(line);
+    if (current) {
+      if (quoted) {
+        current.push(quoted[1]);
+        continue;
+      }
+      out.push(current.join("\n").trim());
+      current = null;
+    }
+    if (quoted && /^\s*💬/.test(quoted[1])) current = [quoted[1].replace(/^\s*💬\s*/, "")];
+  }
+  if (current) out.push(current.join("\n").trim());
+  return out;
+}
+
+export const XP_PER_STEP = 10;
+
+/** The `###` sub-headings of a step, with the anchors the page gives them. */
+export function subheadsOf(step: Step): { title: string; anchor: string }[] {
+  const titles: string[] = [];
+  let inFence = false;
+  for (const line of step.body.split("\n")) {
+    if (/^\s*```/.test(line)) inFence = !inFence;
+    const m = !inFence && /^#{3,4}\s+(.*)$/.exec(line);
+    if (m) titles.push(m[1].trim());
+  }
+  return titles.map((title, i) => ({ title: cleanStepTitle(title), anchor: step.anchors[i + 1] ?? "" })).filter((h) => h.anchor);
 }

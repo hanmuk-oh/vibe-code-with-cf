@@ -5,6 +5,7 @@ import rehypeRaw from "rehype-raw";
 import rehypeSlug from "rehype-slug";
 import { getAi, imageUrl, resolveLink, skillFor, type Tutorial } from "./content";
 import { setAi, toggleCheck, useStore } from "./store";
+import { PixelIcon } from "./PixelIcon";
 
 /* ---------- small hast helpers ---------- */
 
@@ -35,12 +36,30 @@ function firstText(node: HastNode): HastNode | undefined {
 /** Blockquotes starting with 💬 are prompts to paste into the learner's AI assistant. Mark them and drop the emoji. */
 function rehypePrompts() {
   return (tree: HastNode) => {
+    let n = 0;
     const visit = (node: HastNode) => {
+      if (node.type === "element" && /^h[2-4]$/.test(node.tagName ?? "")) {
+        const text = firstText(node);
+        if (text?.value) text.value = text.value.replace(/^[\s\p{Extended_Pictographic}\uFE0F\u200D]+/u, "");
+      }
+      if (node.type === "element" && node.tagName === "p") {
+        const kids = node.children ?? [];
+        const first = kids[0];
+        // "💡 **Tips**": drop the emoji before a bold label
+        if (first?.type === "text" && first.value && kids[1]?.tagName === "strong" && /^[\s\p{Extended_Pictographic}\uFE0F\u200D]+$/u.test(first.value)) {
+          first.value = "";
+        }
+        const lead = kids.find((c) => c.type !== "text" || c.value?.trim());
+        if (lead?.type === "element" && lead.tagName === "strong") {
+          const text = firstText(lead);
+          if (text?.value) text.value = text.value.replace(/^[\s\p{Extended_Pictographic}\uFE0F\u200D]+/u, "");
+        }
+      }
       if (node.type === "element" && node.tagName === "blockquote") {
         const text = firstText(node);
         if (text?.value && /^\s*💬/.test(text.value)) {
           text.value = text.value.replace(/^\s*💬\s*/, "");
-          node.properties = { ...node.properties, dataPrompt: "true" };
+          node.properties = { ...node.properties, dataPrompt: String(++n) };
         }
       }
       node.children?.forEach(visit);
@@ -126,7 +145,7 @@ function AiTabs({ ids, children }: { ids: string[]; children: ReactNode }) {
               className={id === active ? "is-active" : ""}
               onClick={() => setAi(id)}
             >
-              <span aria-hidden="true">{a?.mark}</span> {a?.short ?? id}
+              {a?.short ?? id}
             </button>
           );
         })}
@@ -140,7 +159,7 @@ function AiTabs({ ids, children }: { ids: string[]; children: ReactNode }) {
 
 /* ---------- interactive pieces ---------- */
 
-function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
+export function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <button
@@ -156,7 +175,8 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) 
         }
       }}
     >
-      {copied ? "✓ Copied" : label}
+      <PixelIcon name={copied ? "check" : "copy"} size={14} />
+      <span aria-live="polite">{copied ? "Copied!" : label}</span>
     </button>
   );
 }
@@ -185,7 +205,7 @@ function CodeBlock({ node }: { node?: HastNode }) {
   return (
     <figure className={`code ${isCommand ? "is-command" : "is-source"}`}>
       <figcaption>
-        <span>{LANG_LABEL[lang] ?? (lang ? lang.toUpperCase() : "Text")}</span>
+        <span>{LANG_LABEL[lang] ?? (lang ? lang.toUpperCase() : "")}</span>
         <CopyButton text={text} />
       </figcaption>
       <pre>
@@ -212,13 +232,32 @@ function Quote({ node, children, source }: { node?: HastNode; children?: ReactNo
   const { ai } = useStore();
   const assistant = getAi(ai)?.short ?? "your AI";
   if (node?.properties?.dataPrompt) {
-    const copyText = sourceOf(node, source) ?? hastText(node).trim();
+    const n = String(node.properties.dataPrompt);
+    const copyText = (sourceOf(node, source) ?? hastText(node).trim())
+      .split("\n")
+      .map((l) => skillFor(l, ai))
+      .join("\n");
     return (
       <div className="prompt">
         <div className="prompt-head">
-          <span>
-            <span aria-hidden="true">💬</span> Paste this into {assistant}
+          <span className="prompt-label">
+            <PixelIcon name="chat" size={16} /> Paste this into {assistant}
           </span>
+          <button
+            type="button"
+            className="prompt-jump"
+            onClick={() => {
+              const el = document.getElementById(`chat-prompt-${n}`);
+              if (!el) return;
+              el.scrollIntoView({ block: "nearest" });
+              el.classList.remove("is-flash");
+              void el.offsetWidth;
+              el.classList.add("is-flash");
+              el.querySelector<HTMLButtonElement>(".copy")?.focus({ preventScroll: true });
+            }}
+          >
+            Prompt {n} is in the chat pane <PixelIcon name="right" size={12} />
+          </button>
           <CopyButton text={copyText} label="Copy prompt" />
         </div>
         <div className="prompt-body">{children}</div>
@@ -250,6 +289,15 @@ function InlineCode({ children }: { children?: ReactNode }) {
   return <code>{typeof children === "string" ? skillFor(children, ai) : children}</code>;
 }
 
+/** A prompt rendered on its own (the chat pane). Skill names follow the reader's AI. */
+export function PromptMarkdown({ source }: { source: string }) {
+  return (
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ code: ({ children }) => <InlineCode>{children}</InlineCode> }}>
+      {source}
+    </ReactMarkdown>
+  );
+}
+
 /* ---------- renderer ---------- */
 
 
@@ -267,12 +315,14 @@ export function Markdown({ source, tutorial, checkKey }: { source: string; tutor
       return (
         <a href={link.href} target="_blank" rel="noreferrer">
           {children}
-          <span className="ext" aria-label="(opens in a new tab)">↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
       );
     },
     img: ({ src = "", alt = "" }) => (
-      <img className="diagram" src={imageUrl(String(src))} alt={alt} loading="lazy" />
+      <span className="screen">
+        <img className="diagram" src={imageUrl(String(src))} alt={alt} loading="lazy" />
+      </span>
     ),
     code: ({ children }) => <InlineCode>{children}</InlineCode>,
     table: ({ children }) => (
@@ -283,7 +333,7 @@ export function Markdown({ source, tutorial, checkKey }: { source: string; tutor
     div: ({ node, children, ...rest }) => {
       const ids = (node as HastNode)?.properties?.dataAiTabs;
       if (ids) return <AiTabs ids={String(ids).split(" ")}>{children}</AiTabs>;
-      return <div className={rest.className}>{children}</div>;
+      return <div {...rest}>{children}</div>;
     },
     details: ({ node, children }) => {
       if ((node as HastNode)?.properties?.dataAi) {

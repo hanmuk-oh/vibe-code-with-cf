@@ -149,7 +149,9 @@ Without this, anyone on the internet can reach your service's own login page (an
 4. Login method: **One-time PIN** works out of the box. You can add Google/GitHub later.
 5. Save, then open the URL in a private window. You should get Cloudflare's login page first.
 
-The free Zero Trust plan covers up to 50 users.
+The free Zero Trust plan covers up to 50 users. The first time you open **Zero Trust**, Cloudflare asks
+you to pick a plan: choose **Free**. It asks for a payment card even then, but you **won't be charged**
+on the Free plan. (No card? Use the capstone's Road A instead, which needs neither Zero Trust nor a domain.)
 
 > Mobile apps (e.g. the Home Assistant app) can't do the browser login. Options: a separate
 > hostname with a **Service Token** or **Bypass** policy scoped narrowly, or use the WARP client.

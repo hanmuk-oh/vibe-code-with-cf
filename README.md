@@ -103,8 +103,19 @@ Five rules (your AI follows them too; see [AGENTS.md](AGENTS.md)):
 
 ## 💸 Cost
 
-Everything fits in Cloudflare's **free plan**, and **you don't need to buy a domain**: everything you
-build gets a free `workers.dev` address. You pay for:
+**The whole course costs $0 on Cloudflare.** Everything fits in Cloudflare's **free plan**, and
+**you don't need to buy a domain**: everything you build gets a free `workers.dev` address.
+
+Why a bit of traffic can't cost you anything: on the free plan, going over a daily limit (100,000
+requests a day, plus D1/KV/AI limits) makes things **stop with an error until midnight UTC**. It never
+sends a bill. To stay at $0:
+
+- Don't click **Upgrade to Workers Paid** ($5/month plus usage). Nothing in this course needs it.
+- **R2** (file storage) asks for a payment card and bills past its free 10 GB. The course doesn't use it.
+- **Zero Trust** sign-up (tutorial 4 Parts C–D and capstone Road B) asks for a card even on its
+  **Free** plan, but doesn't charge it. Capstone **Road A** needs no card at all.
+
+You pay for:
 
 - **An AI assistant**: ChatGPT Go or higher (Codex), Claude Pro or higher, SuperGrok, or nothing with
   GitHub Copilot Free.

@@ -8,8 +8,8 @@ Here are building blocks to combine, each with a starter prompt.
 | Product | Use it for | Starter prompt |
 |---------|-----------|----------------|
 | **KV** | Fast global key-value (config, cache, sessions) | *"Add a KV binding and cache the guestbook list for 30s."* |
-| **R2** | File/object storage, no egress fees | *"Let guestbook posts attach one image, stored in R2, max 2 MB."* |
-| **Workers AI** | Run LLMs, embeddings, image models at the edge | *"Add an MCP tool that summarises the guestbook with a Workers AI model."* |
+| **R2** ⚠️ needs a card | File/object storage, no egress fees. Asks for a payment card and **bills** past 10 GB / 1M uploads a month | *"Let guestbook posts attach one image, stored in R2, max 2 MB."* |
+| **Workers AI** | Run LLMs, embeddings, image models at the edge. Free: 10,000 "neurons" a day, then errors (a few big models need the paid plan) | *"Add an MCP tool that summarises the guestbook with a Workers AI model."* |
 | **Cron Triggers** | Scheduled jobs | *"Every day at 08:00 UTC, delete guestbook messages older than 30 days."* |
 | **Queues / Workflows** | Background and multi-step durable jobs | *"Send a webhook to me for every new message, with retries, via a Queue."* |
 | **Durable Objects** | Real-time state, WebSockets, per-room coordination | *"Make the guestbook live-update for all open tabs using a Durable Object + WebSocket."* |
@@ -33,6 +33,8 @@ Before any of these, the agent should check the `cloudflare-docs` MCP, and so sh
 - **Logs.** `cf observability tail --worker <name>` (turn on `observability` in `cloudflare.config.ts` first), or Workers Observability in the dashboard.
 - **Secrets.** `cf workers secrets update` (prod) and `.dev.vars` (local). Never in code.
 - **Costs.** Dashboard → **Billing** / Workers **Metrics**. The free plan has daily limits and returns errors instead of charging you.
+  Everything in the table above has a free allowance **except** that R2 needs a card on file. Moving to
+  **Workers Paid** ($5/month) is the moment usage can start costing money; only do it on purpose.
 
 Ready to build your own idea? → [6 · Build your own](06-build-your-own.md)
 

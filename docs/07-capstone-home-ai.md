@@ -33,6 +33,7 @@ Every arrow is something you've built in an earlier tutorial. This one connects 
 | Is the home service on the public internet? | **No.** Only your Worker can reach it | Yes, but locked behind Cloudflare Access |
 | Status | Beta (free on all plans; details may change) | Stable |
 | Extra requirement | Tunnel must allow outgoing **UDP 7844** (most home networks do) | A domain on Cloudflare |
+| Cost | **$0, no card** | A domain (about $5–11/year). Zero Trust Free asks for a card but doesn't charge |
 
 No domain? Take **A**. Already have a domain, or A doesn't work on your network? Take **B**.
 

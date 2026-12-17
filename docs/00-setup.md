@@ -52,6 +52,11 @@ Tick these off in order. Each one is explained in the next steps.
 
 You **don't** need to buy a domain. Everything you build gets a free `workers.dev` address.
 
+> **This course is $0 on Cloudflare.** Stay on the free plan: if your site gets busy, it pauses with an
+> error until midnight UTC instead of charging you. Never click **Upgrade to Workers Paid**; nothing here
+> needs it. If a page asks for a payment card, check the course first: only Zero Trust (optional, tutorial 4)
+> asks, and its Free plan doesn't charge.
+
 ---
 
 ## Pick your AI assistant

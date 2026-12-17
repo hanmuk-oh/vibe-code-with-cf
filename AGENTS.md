@@ -56,6 +56,9 @@ assistant used here: ChatGPT/Codex, Claude Code, GitHub Copilot, Grok Build, Gem
 - Keep each project self-contained in `projects/<nn-name>/`.
 - TypeScript, no framework unless asked. Prefer the platform (fetch, Request/Response, D1 SQL) over libraries.
 - Secrets go in `.dev.vars` locally and `cf workers secrets` in production. Never commit them, never hard-code them.
+- **Keep everything at $0.** Learners stay on the Workers Free plan. Don't suggest or enable Workers Paid, R2,
+  paid add-ons or anything that needs a payment card unless the human asks; prefer a free alternative (D1/KV
+  instead of R2, Workers VPC instead of Access + a domain). If a step needs a card, say so before they start.
 - Do not run `cf deploy`, create cloud resources (D1/KV/R2, tunnels, Access apps, service tokens) or DNS records
   on your own. Ask the human first, since these change live infrastructure.
 - Always pass `--package-manager npm` to `cf init`.
