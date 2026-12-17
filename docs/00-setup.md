@@ -269,6 +269,7 @@ before running it. Read what it asks, then allow it.
 | `/new-website bakery site for my mum` | Create your own website in `projects/` |
 | `/new-app a shared shopping list` | Create your own web app (with a database if needed) |
 | `/new-mcp a tool that tells me today's lunch menu` | Create your own MCP server |
+| `/add-oauth my-mcp` | Add a login to your MCP server (for Claude, ChatGPT, Grok…) |
 | `/deploy my-site` | Publish a project safely (asks before going live) |
 
 And without Claude: **Terminal → Run Task…** → **▶ Run a project locally**, **🚀 Deploy a project**,

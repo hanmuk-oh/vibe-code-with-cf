@@ -7,6 +7,7 @@ Every website, app or MCP server lives in its **own folder** here.
 | `01-website/` | Starter static website (template for `/new-website`) | Included |
 | `02-guestbook/` | Guestbook app | You, in [tutorial 2](../docs/02-web-app.md) |
 | `03-mcp-server/` | MCP server | You, in [tutorial 3](../docs/03-mcp-server.md) |
+| `03b-auth-server/` | Login (OAuth) server for the MCP server | You, in [tutorial 3b](../docs/03b-mcp-oauth.md) |
 | `04-tunnel/` | Example tunnel config files | Included |
 | *anything else* | **Your own projects** | `/new-website`, `/new-app`, `/new-mcp` |
 

@@ -24,6 +24,7 @@ code, and you check the result and publish it.
 | 1 | [Build a website & put it online](docs/01-static-website.md) | Your site at `yourname.workers.dev` (+ your own domain) | 30 min |
 | 2 | [Build a web application](docs/02-web-app.md) | A guestbook that saves messages in a database | 1–2 h |
 | 3 | [Build an MCP server](docs/03-mcp-server.md) | Your own tools that Claude can use | 1 h |
+| 3b | [Add a login (OAuth) to your MCP server](docs/03b-mcp-oauth.md) | Only you can use it, from Claude, ChatGPT, Grok… | 1–2 h |
 | 4 | [Tunnel to a server at home](docs/04-tunnel-home-server.md) | `ha.yourdomain.com` → a machine in your house, with a login | 1 h |
 | 5 | [Where to go next](docs/05-next-steps.md) | Ideas & building blocks | — |
 | 6 | **[Build your own](docs/06-build-your-own.md)** | **Your idea, live on the internet** | ∞ |
@@ -36,6 +37,7 @@ code, and you check the result and publish it.
 | `/new-website <idea>` | Creates your own website in `projects/` |
 | `/new-app <idea>` | Creates your own web app (with a database if needed) |
 | `/new-mcp <idea>` | Creates your own MCP server (tools for Claude) |
+| `/add-oauth <folder>` | Adds a login to an MCP server so only allowed people can use it |
 | `/deploy <folder>` | Publishes a project safely, asking before anything goes live |
 
 Without Claude: **Terminal → Run Task…** → *Run a project locally*, *Deploy a project*, *Log in to Cloudflare*, *Check my setup*.

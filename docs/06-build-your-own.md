@@ -22,6 +22,7 @@ Answer these in one sentence each:
 | Portfolio, landing page, menu, event page, CV | `/new-website <your idea>` | Tutorial 1 |
 | Something people fill in / save / share | `/new-app <your idea>` | Tutorial 2 |
 | A tool Claude can use | `/new-mcp <your idea>` | Tutorial 3 |
+| …that only you may use, from Claude / ChatGPT / Grok | then `/add-oauth <folder>` | Tutorial 3b |
 | Show a home service (NAS, Home Assistant) on the internet | Follow [tutorial 4](04-tunnel-home-server.md) | Tutorial 4 |
 
 Example:

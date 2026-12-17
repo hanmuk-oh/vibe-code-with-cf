@@ -21,7 +21,7 @@ This is a learning repo for building on Cloudflare by vibe coding.
   `/deploy` command depend on this.
 - New static sites are copied from `projects/01-website/`. New apps/MCP servers start with `cf init projects/<name>`.
 - Folder names: lowercase-with-dashes. The folder name becomes the Worker name and URL.
-- Slash commands live in `.claude/commands/` (`/check-setup`, `/new-website`, `/new-app`, `/new-mcp`, `/deploy`).
+- Slash commands live in `.claude/commands/` (`/check-setup`, `/new-website`, `/new-app`, `/new-mcp`, `/add-oauth`, `/deploy`).
 
 ## Cloudflare tooling
 
@@ -37,6 +37,10 @@ This is a learning repo for building on Cloudflare by vibe coding.
 - For static hosting use **Workers Static Assets**, not Cloudflare Pages (legacy for new projects).
 - For MCP servers use `createMcpHandler` from `agents/mcp/server` with `@modelcontextprotocol/server`
   (stateless). `McpAgent` is deprecated.
+- For MCP auth use `@cloudflare/workers-oauth-provider` 1.x: a separate `OAuthAuthorizationServer` Worker
+  (KV `OAUTH_KV`, consent helpers, upstream GitHub/Google sign-in, allowlist that refuses all when empty,
+  both CIMD and DCR enabled) and `OAuthResourceServer` around `createMcpHandler` via a Service Binding.
+  Follow docs/03b-mcp-oauth.md. Never put client secrets in code or ask the human to paste them in chat.
 
 ## How to work
 

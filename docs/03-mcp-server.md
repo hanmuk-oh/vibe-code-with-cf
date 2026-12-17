@@ -167,10 +167,8 @@ Options, from simple to full:
 2. **Shared secret header.** Store a token with `cf workers secrets` and reject requests missing
    `Authorization: Bearer <token>`. Most clients let you set custom headers.
 3. **Cloudflare Access** in front of the Worker (Zero Trust → Access → Applications), so only your identity gets in.
-4. **Full OAuth** (the proper MCP way). Ask the agent:
-   > Using the cloudflare-docs MCP, add OAuth to this MCP server following Cloudflare's
-   > "remote MCP server with authentication" guide, using GitHub as the identity provider.
-   > Explain each step before writing code.
+4. **Full OAuth** (the proper MCP way, and what Claude, ChatGPT, and Grok's connector screens expect):
+   follow **[3b · Add a login (OAuth)](03b-mcp-oauth.md)**, or type `/add-oauth 03-mcp-server` in Claude.
 
 ## ✅ Checkpoint
 
@@ -188,4 +186,4 @@ Options, from simple to full:
 | Tutorial uses `McpAgent` / `@modelcontextprotocol/sdk` | That's the old API. Use `createMcpHandler` + `@modelcontextprotocol/server` |
 | Claude doesn't see new tools | Remove and re-add the server, or restart the client. Tool lists are cached |
 
-Next → [4 · Tunnel to your home server](04-tunnel-home-server.md)
+Next → [3b · Add a login (OAuth)](03b-mcp-oauth.md) · then [4 · Tunnel to your home server](04-tunnel-home-server.md)
