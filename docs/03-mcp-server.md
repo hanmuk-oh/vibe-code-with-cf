@@ -31,7 +31,7 @@ Ask your AI:
 Or in the terminal:
 
 ```powershell
-cf init projects/03-mcp-server
+cf init projects/03-mcp-server --package-manager npm
 cd projects/03-mcp-server
 npm i agents @modelcontextprotocol/server zod
 ```
@@ -120,6 +120,9 @@ The fun part. Some ideas, one prompt each:
 > 💬 Add a tool `fetch_page_title` that takes a URL, fetches it, and returns the page title (the `<title>` tag). Reject
 > non-http(s) URLs and anything on private IP ranges. Time out after 5 seconds.
 
+(Anyone with your URL can use this one until you add a login in step 6. On the free plan the worst that
+happens is your Worker pauses until midnight UTC after 100,000 requests a day; you're never billed.)
+
 > 💬 Add a tool `world_clock` that takes a list of IANA time zones and returns the current time in each,
 > using Intl.DateTimeFormat (no external APIs).
 
@@ -133,7 +136,7 @@ Retest in the Inspector after each one.
 Use the **deploy** skill: type `/deploy 03-mcp-server` (Codex: `$deploy 03-mcp-server`), or by hand:
 
 ```powershell
-npm run check
+cf deploy --dry-run
 cf deploy
 ```
 
@@ -216,8 +219,11 @@ Options, from simple to full:
 
 1. **Keep it read-only and harmless.** Good for learning.
 2. **Shared secret header.** Store a token with `cf workers secrets` and reject requests missing
-   `Authorization: Bearer <token>`. Most clients let you set custom headers.
-3. **Cloudflare Access** in front of the Worker (Zero Trust → Access → Applications), so only your identity gets in.
+   `Authorization: Bearer <token>`. Works in apps that use a config file (Codex, VS Code, Claude Code),
+   not in the website connector screens of ChatGPT, Claude or Grok.
+3. **Cloudflare Access** in front of the Worker (Zero Trust → Access → Applications), so only your identity
+   gets in. Zero Trust's Free plan asks for a payment card at sign-up (not charged). Better for browser
+   pages than for AI apps, which usually can't do its login.
 4. **Full OAuth** (the proper MCP way, and what ChatGPT, Claude and Grok's connector screens expect):
    follow **[3b · Add a login (OAuth)](03b-mcp-oauth.md)**, or use the skill `/add-oauth 03-mcp-server` (Codex: `$add-oauth`).
 

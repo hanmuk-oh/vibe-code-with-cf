@@ -1,6 +1,6 @@
 # 1 · Build a website and put it on the internet
 
-**Goal:** your own website, live at `https://<name>.<you>.workers.dev`, and later on your own domain.
+**Goal:** your own website, live at `https://<name>.<you>.workers.dev` (optionally on a domain you buy later).
 **Time:** about 30 minutes.
 **You learn:** previewing a site on your computer, changing it by chatting with your AI, publishing
 ("deploying") with Cloudflare, custom domains.
@@ -130,7 +130,7 @@ From then on, each time you push to GitHub, the site updates by itself.
 | "running scripts is disabled on this system" | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` in the terminal, answer Y |
 | "Not logged in" / authentication error | **Run Task → 🔑 Log in to Cloudflare** |
 | Live site still shows the old version | Hard refresh: **Ctrl+F5** |
-| Missing pages show a plain error, not your 404.html | Ask your AI: *"make Cloudflare serve public/404.html for missing pages (assets not-found handling `404-page`)"* |
+| Missing pages show a plain error, not your 404.html | Ask your AI: *"Make Cloudflare serve public/404.html for missing pages (static assets not-found handling `404-page`). Look up the cf way in the docs, don't create a Wrangler file, and make sure `npm run deploy` still works."* |
 | Anything else | Copy the whole error, paste it into your AI (or use `/fix-error`), and ask *"what does this mean and how do I fix it?"* |
 
 Next → [2 · Build a web application](02-web-app.md) · or → [Build your own website](06-build-your-own.md)

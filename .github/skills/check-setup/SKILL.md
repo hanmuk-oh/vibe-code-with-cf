@@ -10,8 +10,9 @@ Use plain language and explain any jargon in one short phrase. Follow the rules 
 
 1. Detect the OS and shell (PowerShell, Terminal on Mac, bash on Linux).
 2. Run each check **separately**, so one failure doesn't hide the others, and note the result:
-   `node --version`, `npm --version`, `git --version`, `cf --version`, `wrangler --version`,
-   `cloudflared --version`, `cf auth whoami`.
+   `node --version`, `npm --version`, `git --version`, `cf --version`, `cloudflared --version`,
+   `cf auth whoami`. Optional (show ℹ️, not ❌, if missing): `wrangler --version` (only for other guides),
+   `gh --version` (GitHub CLI, used by the backup-to-github skill).
 3. Check whether you can read Cloudflare's live docs: the `cloudflare-docs` MCP server if your tool has it,
    otherwise try `cf docs search "workers static assets"`.
 4. Report a short checklist with ✅ / ❌. For every ❌ give the exact fix from `docs/00-setup.md` for their OS

@@ -27,7 +27,7 @@
   --topbar-h: 60px;
   --stepbar-h: 68px;
   --ui: "Atkinson Hyperlegible", system-ui, sans-serif;
-  --px: "Tiny5", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --px: "Jersey 15", "Atkinson Hyperlegible", system-ui, sans-serif;
   --font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, "Cascadia Code", Consolas, "SF Mono", monospace;
   --step: steps(4, end);
@@ -53,7 +53,7 @@ a:hover { color: var(--ink); }
 img { max-width: 100%; }
 abbr { text-decoration: none; }
 h1, h2, h3, h4 { font-family: var(--font); font-weight: 700; letter-spacing: -0.005em; text-wrap: balance; }
-.hero h1, .band h2, .step-title { font-family: var(--px); font-weight: 400; letter-spacing: 0; -webkit-font-smoothing: none; font-smooth: never; }
+.hero h1, .band h2, .step-title { font-family: var(--px); font-weight: 400; letter-spacing: 0.01em; }
 .step-no { font-family: var(--font); font-weight: 700; font-size: 0.8em; vertical-align: 0.1em; margin-right: 0.15em; }
 
 .skip { position: absolute; left: -999px; top: 8px; background: var(--sun); color: var(--sun-ink); padding: 8px 14px; border-radius: 6px; z-index: 100; font-family: var(--ui); }
@@ -134,7 +134,7 @@ h1, h2, h3, h4 { font-family: var(--font); font-weight: 700; letter-spacing: -0.
   display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 56px); align-items: center;
   padding: clamp(40px, 7vw, 88px) 0 clamp(40px, 6vw, 72px);
 }
-.hero h1 { font-size: 60px; line-height: 1.02; margin: 0 0 22px; }
+.hero h1 { font-size: 72px; line-height: 0.98; margin: 0 0 22px; }
 .hero-hl { color: var(--sun); }
 .lede { font-size: clamp(1.08rem, 1.8vw, 1.22rem); color: var(--ink-2); max-width: 36em; margin: 0 0 28px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -145,7 +145,7 @@ h1, h2, h3, h4 { font-family: var(--font); font-weight: 700; letter-spacing: -0.
 .band { padding: clamp(40px, 6vw, 72px) 0; border-top: 2px solid var(--line); }
 .band:focus { outline: none; }
 .band-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px 40px; align-items: end; margin-bottom: 28px; }
-.band h2 { font-size: 40px; line-height: 1.05; margin: 0; }
+.band h2 { font-size: 48px; line-height: 1; margin: 0; }
 .band-head p { margin: 0; color: var(--ink-2); max-width: 40em; }
 
 /* AI picker tiles */
@@ -229,7 +229,7 @@ h1, h2, h3, h4 { font-family: var(--font); font-weight: 700; letter-spacing: -0.
 }
 .pane-label { display: inline-flex; align-items: center; gap: 8px; font: 600 0.95rem var(--ui); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lesson-body { padding: 28px clamp(16px, 3.4vw, 40px) 56px; max-width: 50rem; }
-.step-title { font-size: 40px; line-height: 1.1; margin: 0 0 24px; }
+.step-title { font-size: 48px; line-height: 1.02; margin: 0 0 24px; }
 .step-no { color: var(--sun); }
 .source-note { color: var(--muted); font-size: 0.88rem; margin: 40px 0 0; }
 
@@ -540,10 +540,10 @@ h1, h2, h3, h4 { font-family: var(--font); font-weight: 700; letter-spacing: -0.
 .in-step a:hover { border-color: var(--sun); }
 .in-step-h { margin: 0 0 4px; font: 700 1.05rem var(--font); color: var(--ink); }
 
-/* Tiny5 only renders cleanly at whole multiples of its grid */
+/* Jersey 15 runs small for its size, so the display sizes are larger than usual */
 @media (max-width: 640px) {
-  .hero h1 { font-size: 40px; }
-  .band h2, .step-title { font-size: 30px; }
+  .hero h1 { font-size: 52px; }
+  .band h2, .step-title { font-size: 38px; }
 }
 .map-v-tile { position: relative; }
 .map-v-num { position: absolute; top: -6px; left: -6px; min-width: 20px; height: 20px; padding: 0 4px; display: grid; place-items: center; background: var(--night); border: 2px solid var(--line-2); font: 700 0.72rem/1 var(--ui); color: var(--ink); }

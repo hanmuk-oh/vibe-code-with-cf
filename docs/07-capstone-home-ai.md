@@ -70,10 +70,13 @@ You see your computer's name, uptime and free memory. ✅ Without the header you
 
 <details><summary>🐧 Using a VPS or Raspberry Pi instead?</summary>
 
-Copy the `projects/07-home-api` folder to the server (for example with `scp -r`), install Node 24,
-then run `node make-key.mjs` and `node server.mjs` there. To start it automatically at boot, follow
-the steps in [`home-api.service.example`](../projects/07-home-api/home-api.service.example). Run every
-command in steps 2–3 on **that** machine.
+Let your AI do the server work:
+
+> 💬 Help me copy projects/07-home-api to my server at <its address> (I log in as <user>), install Node 24
+> there, run make-key.mjs, and set it up to start at boot using home-api.service.example. Show each command
+> and ask before running it.
+
+Install the tunnel connector in step 2 on **that** machine too.
 </details>
 
 > 💡 The home API only listens on `127.0.0.1`: other devices on your Wi-Fi can't reach it, and neither
@@ -82,7 +85,7 @@ command in steps 2–3 on **that** machine.
 ## Step 2: Connect the machine with a tunnel
 
 Create a **remotely-managed tunnel** exactly like [tutorial 4, Part B](04-tunnel-home-server.md#part-b-permanent-tunnel-with-your-domain-recommended-dashboard-managed),
-steps B1–B2 (dashboard → **Networking → Tunnels** → **Create a tunnel** → name it `home` →
+steps B1–B2 only (those two steps **don't need a domain**) (dashboard → **Networking → Tunnels** → **Create a tunnel** → name it `home` →
 install the connector with the token on this machine).
 
 - **Don't** add a published route yet (that's only for road B).
@@ -90,7 +93,7 @@ install the connector with the token on this machine).
 - Copy the **Tunnel ID** (a long code like `c0ffee12-…`) from the tunnel's page. You need it next.
 
 > Road A needs `cloudflared` **2025.7.0 or newer** (`cloudflared --version`; update with
-> `winget upgrade Cloudflare.cloudflared`).
+> `winget upgrade Cloudflare.cloudflared`, then restart the PC so the tunnel service uses the new version).
 
 ## Step 3A: Road A · Workers VPC (no domain)
 
@@ -142,7 +145,7 @@ Now teach the MCP Worker from tutorial 3 to call the home API. Paste **one** of 
 your road:
 
 > 💬 Road A. In projects/03-mcp-server, add a Workers VPC Service binding HOME_API (bindings.vpcService
-> with my service id, dev remote: true) in cloudflare.config.ts. Look up the current Workers VPC binding
+> with my service id, and remote: true so `cf dev` can reach my real home service) in cloudflare.config.ts. Look up the current Workers VPC binding
 > API in Cloudflare's docs first. Add a secret HOME_API_KEY. Create a helper homeFetch(path, init) that
 > calls env.HOME_API.fetch("http://127.0.0.1:8765" + path) with header X-Home-Key, a 10 second timeout,
 > and a friendly error if home is offline. Then add three MCP tools: home_status (GET /status),
@@ -161,18 +164,22 @@ It should look roughly like this (road A):
 
 ```ts
 async function homeFetch(env: Env, path: string, init: RequestInit = {}) {
+  const headers = new Headers(init.headers);
+  headers.set("X-Home-Key", env.HOME_API_KEY);
+  if (init.body) headers.set("content-type", "application/json");
   const res = await env.HOME_API.fetch(`http://127.0.0.1:8765${path}`, {
     ...init,
-    headers: { ...init.headers, "X-Home-Key": env.HOME_API_KEY, "content-type": "application/json" },
+    headers,
     signal: AbortSignal.timeout(10_000),
   });
-  if (!res.ok) throw new Error(`Home said ${res.status}`);
+  if (res.status === 401) throw new Error("Home rejected the key: HOME_API_KEY doesn't match .home-api-key");
+  if (!res.ok) throw new Error(`Home answered ${res.status}`);
   return res.json();
 }
 ```
 
-**Secrets.** In `projects/03-mcp-server`, create a file named `.env.production` (it's git-ignored)
-and type the values in yourself:
+**Secrets.** Open `projects/03-mcp-server/.env.production` (create it if it doesn't exist; it's
+git-ignored). If it already has lines from tutorial 3b, keep them and **add** this one:
 
 ```
 HOME_API_KEY=paste the text from projects/07-home-api/.home-api-key
@@ -180,13 +187,15 @@ HOME_API_KEY=paste the text from projects/07-home-api/.home-api-key
 
 Road B adds two more lines: `HOME_ACCESS_CLIENT_ID=…` and `HOME_ACCESS_CLIENT_SECRET=…`.
 
-> 🔑 Never paste these values into the AI chat. If a value contains a `$`, put a `\` in front of it.
+> 🔑 Never paste these values into the AI chat. Copy them between files yourself.
 
 ## Step 5: Deploy and test
 
-Inside `projects/03-mcp-server`, deploy with the secrets file. Look at the dry run first:
+Go to the MCP server's folder (from the course folder), then deploy with the secrets file. Look at the dry
+run first:
 
 ```powershell
+cd projects/03-mcp-server
 cf deploy --secrets-file .env.production --dry-run
 cf deploy --secrets-file .env.production
 ```
@@ -203,6 +212,7 @@ Log in, **List Tools**, run `home_status`. You should see your home computer's n
 Then run `home_add_note` with `{"text":"hello from the cloud"}`, and check it arrived:
 
 ```powershell
+$key = Get-Content ../07-home-api/.home-api-key
 Invoke-RestMethod http://127.0.0.1:8765/notes -Headers @{ "X-Home-Key" = $key }
 ```
 
@@ -260,8 +270,11 @@ Right now it stops when you close the terminal or the PC sleeps.
 
 - **Windows PC:** ask your AI:
 
-  > 💬 Help me start projects/07-home-api automatically when I log in to Windows, using Task Scheduler
-  > (run "node server.mjs" in that folder). Show me each click or command and ask before changing anything.
+  > 💬 Help me start projects/07-home-api automatically when Windows starts, using Task Scheduler: run
+  > "node server.mjs" in that folder with the full path to node.exe, whether I'm logged in or not, hidden,
+  > and restart it if it stops. Show me each click or command and ask before changing anything.
+
+  To check: restart the PC, **don't** log in, and ask ChatGPT on your phone *"how's my home computer doing?"*
 
   Also stop the PC from sleeping: **Settings → System → Power → Sleep: Never** (when plugged in).
   The tunnel itself is already a Windows service from step 2.

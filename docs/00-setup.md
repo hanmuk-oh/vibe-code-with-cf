@@ -41,7 +41,7 @@ Tick these off in order. Each one is explained in the next steps.
 **Software on your computer**
 - [ ] 4. Windows Terminal + PowerShell 7
 - [ ] 5. Node.js, Git and VS Code
-- [ ] 6. Cloudflare CLI `cf` *(main tool)* and Wrangler *(older tool)*
+- [ ] 6. Cloudflare CLI `cf` *(Wrangler is optional)*
 - [ ] 7. `cloudflared` (for tutorial 4)
 - [ ] 8. Log in to Cloudflare from the terminal
 
@@ -54,8 +54,8 @@ You **don't** need to buy a domain. Everything you build gets a free `workers.de
 
 > **This course is $0 on Cloudflare.** Stay on the free plan: if your site gets busy, it pauses with an
 > error until midnight UTC instead of charging you. Never click **Upgrade to Workers Paid**; nothing here
-> needs it. If a page asks for a payment card, check the course first: only Zero Trust (optional, tutorial 4)
-> asks, and its Free plan doesn't charge.
+> needs it. If a page asks for a payment card, stop: only Zero Trust asks (optional: tutorial 4 Parts C–D,
+> capstone Road B), and its Free plan doesn't charge. Never add a card for R2 or Workers Paid.
 
 ---
 
@@ -68,7 +68,7 @@ skills, so the tutorials are identical. Pick the one you already pay for, or sta
 |-----------|----------|---------------------|--------------|
 | **ChatGPT → Codex** | ChatGPT **Go**, Plus or Pro (even Free works, with small limits) | **Codex** extension, a panel | Go is fine for this course. Usage limits reset over time |
 | **Claude → Claude Code** | Claude **Pro** or **Max** | **Claude Code** extension, a panel | Generous limits on Pro |
-| **GitHub Copilot** | A free GitHub account | Built into VS Code, the **Chat** panel | Free plan has monthly limits and picks the model for you |
+| **GitHub Copilot** | A free GitHub account | Built into VS Code, the **Chat** panel | Free plan has a monthly allowance (it can run out mid-course; check your usage) and picks the model for you |
 | **Grok → Grok Build** | SuperGrok or X Premium+ (check current plans) | **Grok Build** runs in VS Code's terminal | Official tool from xAI. Newer, so expect small changes |
 
 > 💡 Not sure? If you already have **ChatGPT Go** (or any paid ChatGPT), use **Codex**.
@@ -147,7 +147,7 @@ Both should print a version number (Node should be **v22 or higher**).
 brew install node git gh            # Mac
 brew install --cask visual-studio-code
 ```
-Linux: install Node LTS from https://nodejs.org (or `nvm install --lts`), plus `git`.
+Linux: install Node LTS from https://nodejs.org (or `nvm install --lts`), plus `git` and `gh` (GitHub CLI, for backups).
 </details>
 
 **Fix the #1 Windows error now.** Windows blocks some installed tools from running, with an error like
@@ -166,19 +166,19 @@ Cloudflare has **two** command-line tools:
 | Tool | Status | Use in this course |
 |------|--------|--------------------|
 | **`cf`** (Cloudflare CLI 1.0) | New (Dec 2026), Cloudflare's **recommended default** | ✅ We use this everywhere |
-| **Wrangler** | Older, still works, still in many tutorials and videos online | Installed so you can follow other guides |
+| **Wrangler** | Older, still works, still in many tutorials and videos online | **Optional.** Only to follow other guides |
 
 ```powershell
 npm install --global cf@latest
-npm install --global wrangler@latest
 ```
 
 Check:
 
 ```powershell
 cf --version
-wrangler --version
 ```
+
+*(Optional)* Want Wrangler too, for other guides? `npm install --global wrangler@latest`
 
 > **Seeing a `wrangler ...` command in some other tutorial?** Ask your AI:
 > *"translate this Wrangler command to cf"*. Don't mix the two in one project.

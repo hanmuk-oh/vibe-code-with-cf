@@ -23,7 +23,7 @@ Answer these in one sentence each:
 | Something people fill in / save / share | `/new-app <your idea>` | Tutorial 2 |
 | A tool your AI can use | `/new-mcp <your idea>` | Tutorial 3 |
 | …that only you may use, from ChatGPT / Claude / Grok | then `/add-oauth <folder>` | Tutorial 3b |
-| Show a home service (NAS, Home Assistant) on the internet | Follow [tutorial 4](04-tunnel-home-server.md) | Tutorial 4 |
+| Show a home service (NAS, Home Assistant) on the internet | Follow [tutorial 4](04-tunnel-home-server.md) (free temporary link; a permanent one needs a domain, about $5–11/year) | Tutorial 4 |
 
 Example:
 
@@ -66,7 +66,8 @@ If you got this course by cloning someone else's repo, your changes are only on 
 To back them up, use `/backup-to-github`, or ask your AI:
 
 > 💬 Create a new private GitHub repo called my-cloudflare-projects under my account and push this folder
-> to it. I'm on Windows; use the gh CLI and walk me through the login if needed.
+> to it. I'm on Windows; use the gh CLI (install it with winget if it's missing) and walk me through the
+> login if needed.
 
 ## Golden rules
 

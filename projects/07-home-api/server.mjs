@@ -10,9 +10,9 @@
 //   POST /notes        → add a note: {"text": "buy milk"}
 
 import { createServer } from "node:http";
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, renameSync, existsSync, mkdirSync } from "node:fs";
 import { hostname, platform, uptime, freemem, totalmem } from "node:os";
-import { timingSafeEqual } from "node:crypto";
+import { timingSafeEqual, randomUUID } from "node:crypto";
 
 const PORT = Number(process.env.PORT ?? 8765);
 const KEY = process.env.HOME_API_KEY ?? readKeyFile();
@@ -36,16 +36,17 @@ function keyOk(given) {
 }
 
 function loadNotes() {
-  try {
-    return JSON.parse(readFileSync(NOTES, "utf8"));
-  } catch {
-    return [];
-  }
+  if (!existsSync(NOTES)) return [];
+  // If the file is damaged we stop with an error instead of starting over and losing your notes.
+  return JSON.parse(readFileSync(NOTES, "utf8"));
 }
 
 function saveNotes(notes) {
   mkdirSync(DATA_DIR, { recursive: true });
-  writeFileSync(NOTES, JSON.stringify(notes, null, 2));
+  // Write a temporary file first, then swap it in, so a crash never leaves a half-written file.
+  const tmp = new URL("./notes.json.tmp", DATA_DIR);
+  writeFileSync(tmp, JSON.stringify(notes, null, 2));
+  renameSync(tmp, NOTES);
 }
 
 function send(res, status, body) {
@@ -80,22 +81,33 @@ const server = createServer(async (req, res) => {
   }
 
   if (req.method === "GET" && url.pathname === "/notes") {
-    return send(res, 200, { notes: loadNotes().slice(-50) });
+    try {
+      return send(res, 200, { notes: loadNotes().slice(-50) });
+    } catch (err) {
+      console.error("✗ Could not read data/notes.json:", err.message);
+      return send(res, 500, { error: "the home computer could not read its notes file (see its terminal)" });
+    }
   }
 
   if (req.method === "POST" && url.pathname === "/notes") {
+    let text;
     try {
-      const { text } = await readJson(req);
-      if (typeof text !== "string" || !text.trim() || text.length > 500) {
-        return send(res, 400, { error: "text must be 1-500 characters" });
-      }
+      ({ text } = await readJson(req));
+    } catch {
+      return send(res, 400, { error: "send JSON like {\"text\": \"...\"} (max 4 KB)" });
+    }
+    if (typeof text !== "string" || !text.trim() || text.length > 500) {
+      return send(res, 400, { error: "text must be 1-500 characters" });
+    }
+    try {
       const notes = loadNotes();
-      const note = { id: Date.now(), text: text.trim(), added: new Date().toISOString() };
+      const note = { id: randomUUID(), text: text.trim(), added: new Date().toISOString() };
       notes.push(note);
       saveNotes(notes.slice(-500));
       return send(res, 201, { added: note });
-    } catch {
-      return send(res, 400, { error: "send JSON like {\"text\": \"...\"} (max 4 KB)" });
+    } catch (err) {
+      console.error("✗ Could not save the note:", err.message);
+      return send(res, 500, { error: "the home computer could not save the note (see its terminal)" });
     }
   }
 

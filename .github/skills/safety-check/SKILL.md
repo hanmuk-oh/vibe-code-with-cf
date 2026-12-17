@@ -13,12 +13,16 @@ without asking.
 
 1. **Secrets**: search the project for API keys, tokens, passwords, client secrets, private keys
    (`sk-`, `ghp_`, `AKIA`, `-----BEGIN`, `secret`, `password`, `token`). They must be in `.dev.vars`
-   (local) or `cf workers secrets` (live) and `.dev.vars` must be git-ignored. Run `git status` to make
+   (local), `.env.production` (used with `cf deploy --secrets-file`) or `cf workers secrets` (live), and the
+   files must be git-ignored. Run `git status` to make
    sure no secret file is about to be committed.
 2. **Private data**: is anything personal shown publicly that shouldn't be?
 3. **MCP servers**: any tool that writes, deletes, sends or costs money must sit behind a login
    (**add-oauth** skill). Read-only public tools are OK.
 4. **Forms and databases**: user input escaped in HTML (`textContent`), SQL uses prepared statements,
    reasonable length limits.
-5. **Home tunnels**: every public hostname protected by Cloudflare Access; tunnel tokens not in git.
-6. Summarise: what's fine, what to fix before publishing, and offer to fix one item at a time.
+5. **Home tunnels**: either no published address at all (Workers VPC, capstone Road A) or every published
+   address behind Cloudflare Access; quick tunnels only for short tests; tunnel tokens not in git.
+6. **Cost**: no R2 or other paid bindings, no paid AI model, public write endpoints have limits (spam would
+   use up the free daily quota). On the free plan this pauses the site, it never bills, but say so.
+7. Summarise: what's fine, what to fix before publishing, and offer to fix one item at a time.

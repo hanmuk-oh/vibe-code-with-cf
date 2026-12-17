@@ -23,7 +23,7 @@ One small step per page, copy buttons, pictures, and a checklist that remembers 
 It's the same content as the `docs/` folder, just easier to follow. Prefer plain text? The Markdown files below work too.
 
 1. Follow **[0 · Prerequisites & setup](docs/00-setup.md)**. It installs everything (Cloudflare
-   account, Node.js, Git, VS Code, `cf`, Wrangler, `cloudflared`) and your AI assistant. About 45 min, once.
+   account, Node.js, Git, VS Code, `cf`, `cloudflared`) and your AI assistant. About 45 min, once.
 2. **Get this course onto your computer**: in VS Code, *Clone Git Repository…* →
    `https://github.com/hanmuk-oh/vibe-code-with-cf.git`, or **Code → Download ZIP** above and extract it.
    You need the folder: it holds the rules and skills your AI uses.
@@ -108,17 +108,21 @@ Five rules (your AI follows them too; see [AGENTS.md](AGENTS.md)):
 
 Why a bit of traffic can't cost you anything: on the free plan, going over a daily limit (100,000
 requests a day, plus D1/KV/AI limits) makes things **stop with an error until midnight UTC**. It never
-sends a bill. To stay at $0:
+sends a bill. (Rough free amounts per day: 100,000 visits to your app, 1,000 KV saves, 10,000 Workers AI
+"neurons"; static website files are unlimited. Auto-publish from GitHub: 3,000 build minutes a month.) To stay at $0:
 
 - Don't click **Upgrade to Workers Paid** ($5/month plus usage). Nothing in this course needs it.
 - **R2** (file storage) asks for a payment card and bills past its free 10 GB. The course doesn't use it.
 - **Zero Trust** sign-up (tutorial 4 Parts C–D and capstone Road B) asks for a card even on its
   **Free** plan, but doesn't charge it. Capstone **Road A** needs no card at all.
+- **Workers VPC** (capstone Road A) is free while it's in beta. If Cloudflare announces pricing later,
+  check it before you rely on it.
 
 You pay for:
 
-- **An AI assistant**: ChatGPT Go or higher (Codex), Claude Pro or higher, SuperGrok, or nothing with
-  GitHub Copilot Free.
+- **An AI assistant**: ChatGPT (Free works with small limits; Go or higher is smoother), Claude Pro or
+  higher, SuperGrok, or nothing with GitHub Copilot Free (its monthly allowance may run out mid-course;
+  check your usage).
 - *Optional:* **your own domain** (about $5–11/year at Cloudflare), only if you want your own name or a
   *permanent* address for a server at home. See [Do I have to buy a domain?](docs/04-tunnel-home-server.md#do-i-have-to-buy-a-domain)
 

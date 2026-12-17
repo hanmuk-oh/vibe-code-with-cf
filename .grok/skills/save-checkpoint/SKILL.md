@@ -15,7 +15,8 @@ Use plain language and explain any jargon in one short phrase. Follow the rules 
    If a file looks like a secret
    (`.dev.vars`, `.env`, `*.pem`, a token, a password), **stop** and make sure it's ignored, never commit it.
 3. If Git asks who they are (first commit ever), help them run
-   `git config --global user.name "Their Name"` and `git config --global user.email "their@email"`.
+   `git config --global user.name "Their Name"` and `git config --global user.email "their@email"`. Suggest their GitHub
+   "noreply" address (GitHub → Settings → Emails) so their real email doesn't end up public.
 4. Write a short, plain commit message describing what now works (for example "Add dark mode button").
    Run `git add -A` then `git commit -m "<message>"`.
 5. Confirm what was saved. Mention the **undo** skill if they ever want to go back.

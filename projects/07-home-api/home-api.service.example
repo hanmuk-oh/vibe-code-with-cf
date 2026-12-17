@@ -1,5 +1,6 @@
 # Linux / VPS: run the home API automatically at boot (systemd).
-# 1. Copy this folder to /opt/home-api and run:  cd /opt/home-api && node make-key.mjs
+# 1. Copy this folder to /opt/home-api, then (as YOUR user, not root):  cd /opt/home-api  and  node make-key.mjs
+#    The folder must belong to the user below:  sudo chown -R <your-linux-user> /opt/home-api
 # 2. sudo cp home-api.service.example /etc/systemd/system/home-api.service
 # 3. sudo systemctl enable --now home-api
 # 4. Check: systemctl status home-api
@@ -9,10 +10,12 @@ After=network-online.target
 
 [Service]
 WorkingDirectory=/opt/home-api
+# Full path to node: run  which node  and put the result here (nvm installs live under your home folder).
 ExecStart=/usr/bin/node server.mjs
 Restart=on-failure
-User=nobody
-# The key is read from /opt/home-api/.home-api-key (make it readable by this user only)
+RestartSec=5
+# Replace with your Linux user name (the one that ran make-key.mjs, so it can read .home-api-key).
+User=<your-linux-user>
 
 [Install]
 WantedBy=multi-user.target

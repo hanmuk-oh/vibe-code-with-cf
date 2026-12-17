@@ -27,22 +27,22 @@ colors:
   screen: "#e6eaf7"
 typography:
   display:
-    fontFamily: "Tiny5, Atkinson Hyperlegible, system-ui, sans-serif"
-    fontSize: "60px"
+    fontFamily: "Jersey 15, Atkinson Hyperlegible, system-ui, sans-serif"
+    fontSize: "72px"
+    fontWeight: 400
+    lineHeight: 0.98
+    letterSpacing: "0.01em"
+  headline:
+    fontFamily: "Jersey 15, Atkinson Hyperlegible, system-ui, sans-serif"
+    fontSize: "48px"
     fontWeight: 400
     lineHeight: 1.02
-    letterSpacing: "0"
-  headline:
-    fontFamily: "Tiny5, Atkinson Hyperlegible, system-ui, sans-serif"
-    fontSize: "40px"
-    fontWeight: 400
-    lineHeight: 1.1
-    letterSpacing: "0"
+    letterSpacing: "0.01em"
   headline-compact:
-    fontFamily: "Tiny5, Atkinson Hyperlegible, system-ui, sans-serif"
-    fontSize: "30px"
+    fontFamily: "Jersey 15, Atkinson Hyperlegible, system-ui, sans-serif"
+    fontSize: "38px"
     fontWeight: 400
-    lineHeight: 1.1
+    lineHeight: 1.02
     letterSpacing: "0"
   title:
     fontFamily: "Atkinson Hyperlegible, system-ui, sans-serif"
@@ -190,7 +190,7 @@ The identity is independent. No Cloudflare logo, colour or orange, and no imitat
 
 **Key Characteristics:**
 - Midnight navy ground with a deep-blue chat pane; light blue-grey "screen" panels only for diagrams drawn on white.
-- Tiny5 pixel face for the hero h1, band h2 and step titles only, at whole-grid sizes with smoothing off.
+- Jersey 15 pixel face for the hero h1, band h2 and step titles only, at 72/48px (52/38px on phones).
 - Atkinson Hyperlegible for everything else.
 - Chunky bevelled buttons: sun is primary, sky is confirm, frame is secondary.
 - Bevels on clickables only; panels are flat with 2px borders.
@@ -230,24 +230,24 @@ A night-sky palette of four stacked navies, lit by two arcade accents (sun-yello
 
 ## Typography
 
-**Display Font:** Tiny5 (falls back to Atkinson Hyperlegible)
+**Display Font:** Jersey 15 (falls back to Atkinson Hyperlegible)
 **Body Font:** Atkinson Hyperlegible (with system-ui)
 **Mono Font:** ui-monospace, Cascadia Code, Consolas
 
 **Character:** a blocky pixel face announces the level; a typeface designed for low-vision legibility does all the teaching. The pairing keeps the game feel without making beginners read pixels.
 
 ### Hierarchy
-- **Display** (Tiny5 400, 60px, 1.02): the home hero h1 only; 40px on phones. A sun-coloured span may highlight one phrase.
-- **Headline** (Tiny5 400, 40px, 1.05 to 1.1): home band h2s and the lesson step title; 30px on phones (`headline-compact`). The step number before the title ("04.") is Atkinson 700 in sun at 0.8em.
+- **Display** (Jersey 15 400, 72px, 0.98): the home hero h1 only; 52px on phones. A sun-coloured span may highlight one phrase.
+- **Headline** (Jersey 15 400, 48px, 1 to 1.02): home band h2s and the lesson step title; 38px on phones (`headline-compact`). The step number before the title ("04.") is Atkinson 700 in sun at 0.8em.
 - **Title** (Atkinson 700, 1.2 to 1.45rem, 1.15 to 1.2): level card titles, AI picker names, Markdown h3/h4, rule headings.
 - **Body** (Atkinson 400, 17px / 16.5px on phones, 1.65): lesson text in a column capped at 50rem (46rem single-column). Chat messages use 0.98rem at 1.55.
 - **Label** (Atkinson 700, 0.85 to 1.05rem): buttons, breadcrumbs, chips, tabs, pane titles, captions. Sentence case, no tracking.
 - **Mono** (0.86 to 0.9rem, 1.6): code blocks and inline code.
 
 ### Named Rules
-**The Whole-Grid Rule.** Tiny5 renders cleanly only at whole multiples of its grid, so it is set only at 60, 40 or 30px, at weight 400, letter-spacing 0, with font smoothing off. Never set it with `clamp()`, `vw` or rem sizes.
+**The Big-Enough Rule.** Jersey 15 runs small for its size, so it is only set large: 72px (hero), 48px (band h2, step title), dropping to 52/38px on phones. Weight 400, normal smoothing. Never use it below 30px.
 
-**The Three Places Rule.** Tiny5 is used for exactly three roles: hero h1, band h2, step title. Buttons, pane titles, labels, numerals and body copy are Atkinson Hyperlegible.
+**The Three Places Rule.** Jersey 15 is used for exactly three roles: hero h1, band h2, step title. Buttons, pane titles, labels, numerals and body copy are Atkinson Hyperlegible.
 
 ## Layout
 
@@ -258,7 +258,7 @@ The **tutorial player** is a fixed frame: sticky 60px top bar (brand, breadcrumb
 **Responsive:**
 - Below 1100px the player collapses to one column. The chat pane's message list disappears (prompts show inline as full prompt cards with copy buttons) and the pane becomes a bordered card at the end of the lesson holding the "Did this step work?" actions.
 - Below 900px the hero, band heads, rules and level cards stack; the breadcrumb trail and meter leave the top bar.
-- Below 640px the SVG course map is replaced by a vertical course map (tiles joined by a dotted line), the brand name and crumbs hide, the step bar shrinks to 64px and Back becomes icon-only, and Tiny5 drops to 40/30px.
+- Below 640px the SVG course map is replaced by a vertical course map (tiles joined by a dotted line), the brand name and crumbs hide, the step bar shrinks to 64px and Back becomes icon-only, and Jersey 15 drops to 52/38px.
 
 Spacing is a tight 4/8-based rhythm (4, 8, 12, 14, 18, 28, 40px) with generous section padding; cards pack at 10 to 14px gaps.
 
@@ -325,7 +325,7 @@ A clickable row: 60px pixel-icon tile with a sky number badge, title and outcome
 ## Do's and Don'ts
 
 ### Do:
-- **Do** set Tiny5 only at 60, 40 or 30px, weight 400, with font smoothing off, and only for the hero h1, band h2 and step title.
+- **Do** set Jersey 15 only at 60, 40 or 30px, weight 400, with font smoothing off, and only for the hero h1, band h2 and step title.
 - **Do** use exactly one sun button for the forward action in a view; sky for confirming a step worked; frame for going back or asking for help.
 - **Do** give every clickable bevel a 3px press (`translateY(3px)`, shadow removed).
 - **Do** draw new icons as 12×12 pixel grids (`#` ink, `o` accent) rendered with `image-rendering: pixelated`.
@@ -335,7 +335,7 @@ A clickable row: 60px pixel-icon tile with a sky number badge, title and outcome
 
 ### Don't:
 - **Don't** use emoji in the UI; Markdown emoji markers (prompt, tip, warning) are stripped and turned into components.
-- **Don't** set Tiny5 at fluid or fractional sizes, on buttons, labels, numerals or body text.
+- **Don't** set Jersey 15 at fluid or fractional sizes, on buttons, labels, numerals or body text.
 - **Don't** put bevels on panels, prompt cards, chat messages, callouts or code blocks.
 - **Don't** use soft blur shadows or gradients for depth; stack navies and 2px borders instead.
 - **Don't** use Cloudflare's logo, orange or brand marks, or copy another coding school's layout or art.

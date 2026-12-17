@@ -12,7 +12,9 @@ Use plain language and explain any jargon in one short phrase. Follow the rules 
    plain words: pages, what data is saved, which Cloudflare products (default: one Worker + static files in
    `public/`, plus D1 if data must be saved). Get a yes before building.
 2. Pick a lowercase-with-dashes folder name and run `cf init projects/<name> --package-manager npm`. Make sure `package.json` has `dev` and `deploy` scripts.
-3. Before writing Cloudflare-specific code (bindings, D1, KV, R2, AI…) look up the current API in
+3. Keep it free: use D1 for data and KV for small settings. Never R2 (it needs a payment card). For Workers
+   AI, pick a model that works on the Free plan (10,000 "neurons" a day). Before writing Cloudflare-specific
+   code (bindings, D1, KV, AI…) look up the current API in
    Cloudflare's docs (`cloudflare-docs` MCP or `cf docs search`). Use `cloudflare.config.ts` and the `cf`
    CLI. Never create a Wrangler config file.
 4. Build in small steps. After each one, say exactly how to try it (`npm run dev` in the folder, or the VS

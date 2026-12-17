@@ -22,7 +22,7 @@ Ask your AI:
 Or in the terminal (**Terminal → New Terminal**):
 
 ```powershell
-cf init projects/02-guestbook
+cf init projects/02-guestbook --package-manager npm
 cd projects/02-guestbook
 cf dev
 ```
@@ -44,18 +44,14 @@ Save a checkpoint: `/save-checkpoint` (Codex: `$save-checkpoint`).
 
 ## Step 2: Create the database
 
-**D1** is Cloudflare's database: think of it as a spreadsheet the app can read and write. Create one:
+**D1** is Cloudflare's database: think of it as a spreadsheet the app can read and write. Let your AI
+create it (it will ask before creating anything on your account):
 
-```powershell
-cf d1 create --name guestbook
-```
+> 💬 Create a D1 database called guestbook with `cf d1 create --name guestbook` (ask me first). Then, in
+> projects/02-guestbook, add a D1 binding named DB with that database's id in cloudflare.config.ts.
+> Check the cloudflare-docs MCP for the exact `bindings.d1()` syntax.
 
-It prints some JSON. Find the line `"uuid": "…"`. That long ID is your database's ID; copy it.
-
-Now vibe it. Prompt the agent:
-
-> 💬 In projects/02-guestbook, add a D1 binding named DB for the database "guestbook" with id <PASTE-UUID>
-> in cloudflare.config.ts. Check the cloudflare-docs MCP for the exact `bindings.d1()` syntax.
+(A **binding** is the name your code uses to reach the database, here `DB`.)
 > Then create a D1 migration that makes a `messages` table
 > (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, body TEXT NOT NULL,
 > created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP) and tell me the commands to apply it locally.
@@ -187,6 +183,10 @@ cf deploy
 
 Open `https://02-guestbook.<you>.workers.dev` and sign your own guestbook. 🎉
 
+> 💸 Anyone can post to a public guestbook. If spam bots ever use up the free daily database writes,
+> posting shows an error until midnight UTC. You're never billed. Step 5's spam protection (or free
+> **Turnstile**) keeps bots out.
+
 Look at the data in production:
 
 ```powershell
@@ -206,7 +206,7 @@ No terminal? Dashboard → **Workers & Pages** → **02-guestbook** → **Logs**
 
 ## ✅ Checkpoint
 
-- [ ] API works locally with curl
+- [ ] API works locally (the page loads and a test post works)
 - [ ] Frontend posts and lists messages
 - [ ] Deployed, and production DB has your message
 - [ ] At least one test passes

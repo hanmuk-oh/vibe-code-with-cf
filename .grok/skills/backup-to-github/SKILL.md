@@ -10,7 +10,8 @@ Use plain language and explain any jargon in one short phrase. Follow the rules 
 
 1. Explain in one line: GitHub keeps an online copy of your work, so it's safe if your computer breaks.
    Ask whether the backup should be **private** (recommended) or public.
-2. Check `gh auth status`. If not logged in, tell them to run `gh auth login` and follow the browser
+2. Check `gh --version`; if it's missing, offer to install it (`winget install --id GitHub.cli -e` on
+   Windows, `brew install gh` on Mac). Then check `gh auth status`. If not logged in, tell them to run `gh auth login` and follow the browser
    steps themselves (never type passwords or tokens for them).
 3. If Git isn't switched on for this folder yet (a ZIP copy), the **save-checkpoint** skill sets it up.
    Make sure everything is saved (the **save-checkpoint** skill) and no secrets are tracked

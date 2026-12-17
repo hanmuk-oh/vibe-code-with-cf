@@ -3,6 +3,7 @@
 # and replace the placeholders. Never commit the real credentials JSON.
 
 tunnel: <TUNNEL_UUID>
+# Windows: C:\Users\<you>\.cloudflared\<TUNNEL_UUID>.json   Mac: /Users/<you>/.cloudflared/<TUNNEL_UUID>.json
 credentials-file: /home/<you>/.cloudflared/<TUNNEL_UUID>.json
 
 ingress:

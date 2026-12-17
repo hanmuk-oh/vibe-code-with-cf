@@ -1,8 +1,8 @@
 # 4 · Tunnel to a private server at home
 
 **Goal:** reach a service running in your house (NAS, Home Assistant, Jellyfin, a dev box, SSH…)
-at `https://something.yourdomain.com`, **without opening router ports or exposing your home IP**,
-and with a **login screen** in front of it.
+from anywhere, **without opening router ports or exposing your home IP**: first on a free temporary
+address (Part A), then, if you buy a domain, on a permanent one with a **login screen** in front (Parts B–D).
 **You learn:** Cloudflare Tunnel (`cloudflared`), quick tunnels, named tunnels, ingress rules,
 Cloudflare Access (Zero Trust), SSH over a tunnel.
 
@@ -60,7 +60,7 @@ cloudflared tunnel --url http://localhost:3000
 Open the `https://<random-words>.trycloudflare.com` URL it prints. That's your laptop, on the internet. 🤯
 Ctrl+C kills it.
 
-**Only let specific people in** (needs `cloudflared` ≥ 2026.9.2):
+**Only let specific people in** (needs `cloudflared` ≥ 2026.9.2; still free, no account needed):
 
 ```powershell
 cloudflared tunnel --url http://localhost:3000 --allowed-mail you@example.com
@@ -76,8 +76,8 @@ to Part B (needs a domain, see above).
 > Home Assistant via a quick tunnel: the website works, but the Home Assistant **phone app** can't do
 > the email-PIN login. For the app, use the permanent setup.
 
-> Sharing a `cf dev` server this way? Vite blocks unknown hostnames. Add the trycloudflare hostname to
-> `server.allowedHosts` in `vite.config.ts`.
+> Sharing a `cf dev` server this way? Vite blocks unknown addresses. Ask your AI: *"Allow
+> .trycloudflare.com in this project's Vite allowedHosts so a quick tunnel can reach cf dev."*
 
 ---
 
@@ -85,6 +85,13 @@ to Part B (needs a domain, see above).
 
 Cloudflare recommends **remotely-managed** tunnels: config lives in Cloudflare, and the home box only
 needs a token.
+
+### B0. Put your domain on Cloudflare (once)
+
+Bought the domain through Cloudflare (**Domain Registration**)? It's already there: skip to B1.
+Bought it elsewhere? Dashboard → **Add a domain** → type it → choose the **Free** plan (the page also
+shows paid plans; you don't need them) → follow the steps to change its nameservers at the shop where you
+bought it. Wait until the domain shows **Active** (minutes to a few hours).
 
 ### B1. Create the tunnel
 
@@ -143,18 +150,20 @@ Synology DSM `5000`.
 
 Without this, anyone on the internet can reach your service's own login page (and its bugs).
 
+> 💳 **Before you start:** the first time you open **Zero Trust**, Cloudflare asks you to pick a plan:
+> choose **Free** (up to 50 users). It asks for a payment card even then, but you **won't be charged**.
+> Don't want to add a card? Then skip Part C and rely on the service's own login with a strong password,
+> or keep using Part A's `--allowed-mail` link for short sessions.
+
 1. **Zero Trust** dashboard → **Access → Applications → Add an application → Self-hosted**.
 2. Application domain: `ha.yourdomain.com` (repeat for each, or use `*.yourdomain.com`).
 3. Add a **policy**: Action **Allow**, Include → **Emails** → your email (and family's).
 4. Login method: **One-time PIN** works out of the box. You can add Google/GitHub later.
 5. Save, then open the URL in a private window. You should get Cloudflare's login page first.
 
-The free Zero Trust plan covers up to 50 users. The first time you open **Zero Trust**, Cloudflare asks
-you to pick a plan: choose **Free**. It asks for a payment card even then, but you **won't be charged**
-on the Free plan. (No card? Use the capstone's Road A instead, which needs neither Zero Trust nor a domain.)
-
-> Mobile apps (e.g. the Home Assistant app) can't do the browser login. Options: a separate
-> hostname with a **Service Token** or **Bypass** policy scoped narrowly, or use the WARP client.
+> Mobile apps (e.g. the Home Assistant app) can't do the browser login. Options: a separate address
+> with a **Service Token** (a password for apps) or a narrowly scoped **Bypass** policy (lets one thing
+> through without login), or the **WARP** app on your phone (puts the phone inside your private network).
 > Ask your agent: *"Using cloudflare-docs MCP, how do I let the Home Assistant mobile app through
 > Cloudflare Access safely?"*
 
@@ -200,14 +209,16 @@ cf tunnels run --token <TUNNEL_TOKEN>
 **Locally-managed with `cloudflared` + a YAML file** (see
 [`projects/04-tunnel/config.example.yml`](../projects/04-tunnel/config.example.yml)):
 
-```sh
-cloudflared tunnel login                         # downloads cert.pem for your zone
-cloudflared tunnel create home                   # writes ~/.cloudflared/<UUID>.json
+```powershell
+cloudflared tunnel login
+cloudflared tunnel create home
 cloudflared tunnel route dns home ha.yourdomain.com
-cloudflared tunnel --config ~/.cloudflared/config.yml run home
+cloudflared tunnel --config "$HOME\.cloudflared\config.yml" run home
 ```
 
-On Windows, `~/.cloudflared` is `C:\Users\<you>\.cloudflared`. To start it on boot, see
+`login` downloads a certificate for your domain, and `create` writes `<UUID>.json` into the
+`.cloudflared` folder in your user folder (`C:\Users\<you>\.cloudflared` on Windows, `~/.cloudflared` on
+Mac/Linux). To start it on boot, see
 [Run as a service](https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/as-a-service/).
 This part is for the curious. Part B is simpler and recommended.
 
@@ -233,6 +244,6 @@ Use the agent for this, e.g.:
 | Error **1016** | DNS points at a tunnel that is gone. Delete/fix the CNAME |
 | **502 Bad Gateway** | `cloudflared` is up but can't reach the service. Wrong port, wrong host (Docker!), or HTTPS vs HTTP |
 | Redirect loops / "too many redirects" | Service forces HTTPS itself. Point the route at its HTTPS port + **No TLS Verify**, or turn off its redirect |
-| Home Assistant `400 Bad Request` | Add `use_x_forwarded_for: true` + `trusted_proxies` (the cloudflared IP) to HA's `http:` config |
+| Home Assistant `400 Bad Request` | Add `use_x_forwarded_for: true` and `trusted_proxies` to HA's `http:` config. `trusted_proxies` is `127.0.0.1` if cloudflared runs on the same machine, or the Docker network (e.g. `172.16.0.0/12`) if it runs in Docker |
 
 Next → [5 · Where to go next](05-next-steps.md) · or jump to the finale: [7 · Capstone: ChatGPT talks to your home server](07-capstone-home-ai.md)

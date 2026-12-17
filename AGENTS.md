@@ -52,13 +52,14 @@ assistant used here: ChatGPT/Codex, Claude Code, GitHub Copilot, Grok Build, Gem
 
 ## How to work
 
-- One small, runnable step at a time. After each step, say how to verify it (`cf dev` + what to click/curl).
+- One small, runnable step at a time. After each step, say how to verify it (`cf dev` + what to click, or which `Invoke-RestMethod` to run).
 - Keep each project self-contained in `projects/<nn-name>/`.
 - TypeScript, no framework unless asked. Prefer the platform (fetch, Request/Response, D1 SQL) over libraries.
 - Secrets go in `.dev.vars` locally and `cf workers secrets` in production. Never commit them, never hard-code them.
 - **Keep everything at $0.** Learners stay on the Workers Free plan. Don't suggest or enable Workers Paid, R2,
   paid add-ons or anything that needs a payment card unless the human asks; prefer a free alternative (D1/KV
   instead of R2, Workers VPC instead of Access + a domain). If a step needs a card, say so before they start.
+  `cf deploy` creates missing resources for bindings without an id: say which ones before deploying.
 - Do not run `cf deploy`, create cloud resources (D1/KV/R2, tunnels, Access apps, service tokens) or DNS records
   on your own. Ask the human first, since these change live infrastructure.
 - Always pass `--package-manager npm` to `cf init`.
@@ -66,7 +67,7 @@ assistant used here: ChatGPT/Codex, Claude Code, GitHub Copilot, Grok Build, Gem
 ## The guide website (`guide/`)
 
 `guide/` is a Vite + React site that renders `docs/*.md` as a step-by-step course
-(live at https://vibe-code-guide.hanmukoh.workers.dev). It is maintainer-only: learners never need it.
+(live at https://vibe-code-guide.hanmukoh.workers.dev). The `guide/` source folder is maintainer-only: learners use the live site and never need to build it.
 Edit tutorial text in `docs/`, not in `guide/`. Keep the `> 💬` prefix on prompts for the AI and
 one `##` heading per step. Per-assistant instructions go in `<details data-ai="chatgpt|claude|copilot|grok">`
 blocks (the guide turns them into tabs). Don't deploy it unless the maintainer asks.

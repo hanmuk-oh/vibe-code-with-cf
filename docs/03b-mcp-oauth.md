@@ -32,30 +32,32 @@ You build two small Workers:
 | `my-auth` Worker | **Authorization server** (`OAuthAuthorizationServer`) | Login, consent, issues tokens |
 | Your MCP Worker | **Resource server** (`OAuthResourceServer`) | Rejects requests without a valid token |
 | GitHub / Google | **Upstream identity provider** | Proves who you are (you never store passwords) |
-| KV namespace `OAUTH_KV` | Storage | Remembers apps, grants, and tokens |
+| KV namespace `OAUTH_KV` | Storage (a small key→value store) | Remembers apps, grants, and tokens |
 | Service Binding | Worker-to-Worker link | MCP Worker asks `my-auth` "is this token valid?" privately |
 
 All of this comes from Cloudflare's **Workers OAuth Provider** library
 (`@cloudflare/workers-oauth-provider`, v1.x).
 
-> **Seen older code** with `new OAuthProvider({ apiHandlers: { "/mcp": MyMCP.serve("/mcp") } })` and
-> `McpAgent`? That's the older single-Worker style (library 0.x). It still works, but new projects
-> should use the two-Worker setup below, which matches the current docs and `createMcpHandler`.
+> Seen other tutorials that use `McpAgent`? That's the older style. Ignore them and follow this page.
+
+> 💸 **Free-plan note.** Each login and token refresh saves a few small records in KV, which allows
+> 1,000 saves a day for free. That's plenty for you and a few apps. If it ever runs out, logins fail
+> until midnight UTC. You are never charged.
 
 ---
 
 ## Which AI apps can log in?
 
-Each AI app registers itself with your login server automatically. There are two ways to do that, and we turn on **both**
-so every app works:
+Each AI app introduces itself to your login server automatically. There are two ways apps do that
+(called *CIMD* and *DCR*; you don't need to know the details), and we turn on **both** so every app works:
 
 | AI app | Logs in with OAuth? | Notes |
 |--------|---------------------|-------|
 | **Claude** (claude.ai, Desktop, Code) | ✅ Yes | Settings → Connectors → *Add custom connector* |
 | **Codex** (ChatGPT in VS Code) | ✅ Yes | Added in `.codex/config.toml`, then you log in once |
 | **GitHub Copilot** (VS Code) | ✅ Yes | Added in `.mcp.json`; VS Code opens the login |
-| **ChatGPT** | ✅ Yes (developer mode / apps) | Prefers *Client ID Metadata Documents* (CIMD); also supports *Dynamic Client Registration* (DCR). No "machine-to-machine" logins |
-| **Grok** | ⚠️ Check | grok.com → Connectors → *New Connector → Custom*. xAI's docs confirm OAuth for built-in connectors, but for custom servers only "complete any required authentication". The xAI API sends a **bearer token**. Use [Plan B](#plan-b-api-key-for-apps-without-oauth) if OAuth doesn't work |
+| **ChatGPT** | ✅ Yes (developer mode) | Custom connectors aren't offered on every ChatGPT plan |
+| **Grok** | ⚠️ Maybe | grok.com → Connectors → *New Connector → Custom*. If its login doesn't work, use [Plan B](#plan-b-api-key-for-apps-without-oauth) |
 | **MCP Inspector** | ✅ Yes | Great for testing |
 | Cursor, VS Code, others | Usually ✅ | Most current MCP clients follow the MCP OAuth spec |
 
@@ -71,7 +73,7 @@ see any earlier deploy output):
 
 | | Value |
 |---|---|
-| Login Worker name | `my-auth` |
+| Login Worker name | `my-auth` (its folder is `projects/03b-auth-server`, but the Worker and URL are named `my-auth`) |
 | **ISSUER** (login Worker URL) | `https://my-auth.<you>.workers.dev` |
 | **MCP_SERVER_URL** (your MCP endpoint) | `https://03-mcp-server.<you>.workers.dev/mcp` |
 | GitHub callback URL | `https://my-auth.<you>.workers.dev/callback` |
@@ -112,18 +114,21 @@ Ask your AI:
 > - a **named** export `export class AuthServer extends WorkerEntrypoint` with `fetch` and `validateToken`
 >   (the MCP server's Service Binding calls it by that name), and use it as the default export too
 > - bindings in cloudflare.config.ts: KV `OAUTH_KV`, vars ISSUER and MCP_SERVER_URL and ALLOWED_GITHUB_LOGINS,
->   and the `global_fetch_strictly_public` compatibility flag
+>   and the `global_fetch_strictly_public` compatibility flag. Create the KV namespace OAUTH_KV for me
+>   (ask me first) and put its id in the config
+> - access tokens that last a few hours, with refresh tokens, so apps don't log in over and over
 > - secrets GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET are read from env, never written in code
 >   (I'll put them in `.env.production` and deploy with `--secrets-file`)
 > Explain each part in simple words when you're done.
 
-**Check its work for these 5 things** (they are the security-critical parts):
+Then have it check its own work on the 5 security-critical parts:
 
-- [ ] The KV binding is named exactly **`OAUTH_KV`** (the library looks for that name)
-- [ ] The allowlist check runs **before** `completeAuthorization()`, and an **empty list refuses everyone**
-- [ ] The consent page uses the library helpers, so it can't be faked or hidden in another site
-- [ ] The GitHub token, if stored in `props`, is **never** logged or returned by a tool
-- [ ] No secret values appear in any `.ts` file
+> 💬 Show me, in plain words, where each of these is handled, quoting the line: (1) the KV binding is named
+> exactly OAUTH_KV; (2) the allowlist check runs before completeAuthorization() and an empty list refuses
+> everyone; (3) the consent page uses the library's consent helpers; (4) the GitHub token in props is never
+> logged or returned by a tool; (5) no secret values are written in any .ts file.
+
+Every answer should be a clear "yes, here". If one isn't, ask it to fix that part.
 
 The allowlist part should look roughly like this:
 
@@ -214,8 +219,8 @@ npx @modelcontextprotocol/inspector@latest
 1. Transport **Streamable HTTP**, URL = your MCP_SERVER_URL → **Connect**.
 2. You should be sent through: **consent page → GitHub → back**. (Use the Inspector's auth/OAuth settings if it doesn't start automatically.)
 3. **List Tools** → run `whoami` → it shows your GitHub username. ✅
-4. **Negative test:** sign in with a GitHub account that is *not* on the allowlist (or ask a friend).
-   It must be refused. ✅
+4. **Negative test:** ask your AI *"Temporarily set ALLOWED_GITHUB_LOGINS in my-auth to `nobody-test`
+   and redeploy."* Log in again: you must be refused. ✅ Then ask it to put your username back and redeploy.
 
 ## Step 8: Connect your AI apps
 
@@ -239,7 +244,8 @@ it uses a tool.
 
 **ChatGPT:** Settings → **Apps & Connectors** → **Advanced settings** → turn on **Developer mode** →
 **Create** (custom connector) → paste the MCP_SERVER_URL → Authentication: **OAuth** → Create →
-log in → Allow. (Plan limits apply. Some ChatGPT plans or workspaces need an admin to allow custom connectors.)
+log in → Allow. (Custom connectors need a ChatGPT plan that offers developer mode, and some workspaces
+need an admin to allow them. If yours doesn't, use Codex in VS Code instead.)
 
 **Grok:** grok.com → **Connectors** → **New Connector** → **Custom** → paste the MCP_SERVER_URL →
 complete the login if it offers one. If Grok can't complete OAuth with your server, use Plan B.
@@ -258,7 +264,8 @@ of doing a login flow. You can offer a *second* door that accepts a long random 
 > Check `/mcp-key` FIRST in the Worker's fetch, before OAuthResourceServer sees the request
 > (otherwise it demands an OAuth login).
 > On success, call createMcpHandler with `{ route: "/mcp-key", authContext: { props: { login: "api-key" } } }`.
-> Read-only tools only on this route. Generate a strong key for me and tell me how to store it.
+> Read-only tools only on this route. Generate a strong random key with a PowerShell command that writes it
+> straight into .env.production as MCP_API_KEY without printing it, and never show the key in this chat.
 
 Treat that key like a password: anyone who has it can use those tools. Rotate it if it leaks
 (set a new secret value and redeploy).
@@ -270,7 +277,7 @@ Treat that key like a password: anyone who has it can use those tools. Rotate it
 - [ ] Allowlist contains only people you trust, and an empty list refuses everyone
 - [ ] Consent page shows **which app** and **where tokens go** before you click Allow
 - [ ] Read vs. write tools are split by scope (`mcp:read` / `mcp:write`)
-- [ ] No secrets in code, chats, screenshots, or git (`git status` shows no `.dev.vars`)
+- [ ] No secrets in code, chats, screenshots, or git (`git status` lists no `.dev.vars` or `.env.production`)
 - [ ] Tools never return or log tokens (`props`)
 - [ ] Not-allowed accounts are refused (you tested it)
 

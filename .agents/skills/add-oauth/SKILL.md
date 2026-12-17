@@ -15,13 +15,16 @@ MCP project: the folder the learner named. If they didn't, list folders in `proj
    (the part before `.workers.dev` in the address an earlier deploy printed; or dashboard → **Workers & Pages**,
    shown on the right)? Then show the address table from the tutorial.
 2. Walk them through creating the OAuth app at GitHub/Google (they click; you give the exact values).
-   **Never ask them to paste the client secret into the chat.** They put it in `.dev.vars` (local) and `.env.production`
-   (live, used with `cf deploy --secrets-file .env.production`) themselves. Both files are git-ignored.
+   **Never ask them to paste the client secret into the chat.** They type it into `.env.production`
+   (used with `cf deploy --secrets-file .env.production`) themselves. It's git-ignored. We test on the deployed
+   Workers; set up local OAuth testing only if they ask.
 3. Look up current APIs in Cloudflare's docs ("MCP Authorization", "Securing MCP servers") before writing
    code. Use `@cloudflare/workers-oauth-provider` 1.x: `OAuthAuthorizationServer` in a separate Worker
    (`projects/03b-auth-server`, Worker name `my-auth`, as in the tutorial), `OAuthResourceServer` around `createMcpHandler`, a Service Binding
    `AUTH_SERVER` → entrypoint `AuthServer`. Enable both `clientIdMetadataDocumentEnabled` and
-   `clientRegistrationEndpoint`. The KV binding must be `OAUTH_KV`. Add the `global_fetch_strictly_public` flag.
+   `clientRegistrationEndpoint`. The KV binding must be `OAUTH_KV`; create the namespace only after they say yes. Add the
+   `global_fetch_strictly_public` flag. Use access tokens that last a few hours with refresh tokens, so logins
+   stay well inside the free 1,000 KV writes a day.
 4. Must-haves: the library's consent helpers; the allowlist checked before `completeAuthorization()`;
    an empty allowlist refuses everyone; read/write scopes; a `whoami` tool; tokens never logged or returned.
 5. Publish order: the login Worker first, then the MCP server, each with the **deploy** skill's confirmation.
